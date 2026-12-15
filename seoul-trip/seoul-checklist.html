@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7">
+<title>首尔 · 准备清单</title>
+<style>
+  :root{
+    --bg:#F5F5F7;
+    --card:#FFFFFF;
+    --text:#1D1D1F;
+    --text2:rgba(60,60,67,.62);
+    --text3:rgba(60,60,67,.36);
+    --sep:rgba(60,60,67,.12);
+    --blue:#007AFF;
+    --blue-soft:rgba(0,122,255,.1);
+    --orange:#FF9500;
+    --green:#34C759;
+    --red:#FF3B30;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    letter-spacing:-.01em;
+    padding-bottom:calc(48px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:0 16px}
+  header{padding:calc(28px + env(safe-area-inset-top)) 4px 18px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.02em;text-transform:uppercase;margin-bottom:6px}
+  h1{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:0 0 8px}
+  .sub{font-size:15px;color:var(--text2);line-height:1.45;margin:0}
+  .toplink{
+    display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+    font-size:15px;font-weight:600;color:var(--blue);text-decoration:none;
+    background:var(--blue-soft);padding:9px 14px;border-radius:999px;
+  }
+
+  /* 进度条卡片 */
+  .progress{
+    background:var(--card);border-radius:20px;padding:16px 20px;
+    box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.045);
+    display:flex;align-items:center;gap:14px;margin-bottom:26px;
+  }
+  .progress .bar{flex:1;height:6px;border-radius:99px;background:rgba(60,60,67,.1);overflow:hidden}
+  .progress .fill{height:100%;width:0%;background:var(--blue);border-radius:99px;transition:width .25s ease}
+  .progress .num{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text2);white-space:nowrap}
+  .progress .num b{color:var(--text);font-weight:700}
+
+  .sec{margin-bottom:26px}
+  .sec-head{display:flex;align-items:baseline;gap:8px;padding:0 4px 8px}
+  .sec-head h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0}
+  .sec-head .hint{font-size:13px;color:var(--text3)}
+
+  .card{
+    background:var(--card);border-radius:20px;padding:4px 20px;
+    box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.045);
+  }
+  .card + .card{margin-top:12px}
+
+  .grp{padding:14px 0 4px}
+  .grp-title{font-size:13px;font-weight:600;color:var(--text2);letter-spacing:.02em;margin:0 0 2px}
+
+  .item{
+    display:flex;align-items:flex-start;gap:14px;
+    padding:12px 0;border-top:1px solid var(--sep);cursor:pointer;
+    font-size:17px;line-height:1.4;
+  }
+  .item:first-of-type{border-top:none}
+  .grp .item:first-of-type{border-top:1px solid var(--sep)}
+  .item input{
+    appearance:none;-webkit-appearance:none;
+    width:24px;height:24px;flex:0 0 24px;margin:0;
+    border:1.5px solid rgba(60,60,67,.28);border-radius:50%;
+    background:transparent;position:relative;cursor:pointer;
+    transition:background .18s ease,border-color .18s ease,transform .1s ease;
+  }
+  .item input:active{transform:scale(.94)}
+  .item input:checked{background:var(--blue);border-color:var(--blue)}
+  .item input:checked::after{
+    content:"";position:absolute;left:7.5px;top:3.5px;width:6px;height:11px;
+    border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(40deg);
+  }
+  .item .txt{padding-top:0;transition:color .18s ease}
+  .item input:checked + .txt{color:var(--text3)}
+  .item .note{display:block;font-size:14px;color:var(--text2);margin-top:3px;line-height:1.45}
+  .item input:checked + .txt .note{color:var(--text3)}
+  .item .k{font-weight:600}
+
+  /* 医美重点卡 */
+  .med{
+    background:linear-gradient(180deg,#FFF6EF 0%,#FFFFFF 55%);
+    border-radius:20px;padding:18px 20px 6px;
+    box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.045);
+  }
+  .med .tag{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:700;letter-spacing:.03em;color:#C45700;
+    background:rgba(255,149,0,.14);padding:5px 10px;border-radius:999px;margin-bottom:10px;
+  }
+  .med h3{font-size:19px;font-weight:700;margin:0 0 2px;letter-spacing:-.02em}
+  .med-sub{font-size:14px;color:var(--text2);margin:0 0 6px}
+  .med .item{border-top-color:rgba(60,60,67,.1)}
+  .med .item input:checked{background:var(--orange);border-color:var(--orange)}
+
+  /* 药店卡 */
+  .pharm{
+    background:var(--card);border-radius:20px;padding:18px 20px;
+    box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.045);
+    margin-top:12px;
+  }
+  .pharm .name{font-size:17px;font-weight:700;margin:0 0 2px}
+  .pharm .addr{font-size:15px;color:var(--text2);margin:0 0 10px}
+  .hours{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px;margin:0}
+  .hours dt{color:var(--text2)}
+  .hours dd{margin:0;font-variant-numeric:tabular-nums;font-weight:500}
+  .pill{display:inline-block;font-size:12px;font-weight:600;color:var(--green);background:rgba(52,199,89,.12);padding:3px 9px;border-radius:999px;margin-left:6px;vertical-align:2px}
+
+  /* 小抄 */
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .fact{
+    background:var(--card);border-radius:16px;padding:14px 16px;
+    box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.035);
+  }
+  .fact .lb{font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.02em;margin-bottom:4px}
+  .fact .vl{font-size:15px;font-weight:600;line-height:1.35}
+  .fact.wide{grid-column:1 / -1}
+  .fact.danger .vl{color:var(--red)}
+
+  footer{padding:26px 4px 0;display:flex;justify-content:space-between;align-items:center}
+  .reset{
+    appearance:none;border:none;background:rgba(60,60,67,.08);color:var(--text2);
+    font-family:inherit;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;cursor:pointer;
+  }
+  .reset:active{opacity:.6}
+  .stamp{font-size:12px;color:var(--text3)}
+
+  @media (max-width:360px){
+    h1{font-size:30px}
+    .item{font-size:16px}
+    .facts{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">2026 · 12 · 21</div>
+    <h1>首尔准备清单</h1>
+    <p class="sub">出发前、落地当天、每天随身、回程前，还有医美这一趟的特别事项。点一下就能勾。</p>
+    <a class="toplink" href="seoul-travel-card.html">看出行卡（酒店 ⇄ 医院）→</a>
+  </header>
+
+  <div class="progress">
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="num"><b id="done">0</b> / <span id="total">0</span></div>
+  </div>
+
+  <!-- 1 出发前 -->
+  <section class="sec">
+    <div class="sec-head"><h2>出发前</h2><span class="hint">在家一条条过</span></div>
+
+    <div class="card">
+      <div class="grp">
+        <p class="grp-title">证件与订单</p>
+      </div>
+      <label class="item"><input type="checkbox" data-k="visa"><span class="txt">签证有效期核对（离境日也要在有效期内）</span></label>
+      <label class="item"><input type="checkbox" data-k="flight"><span class="txt">往返机票订单存离线 / 截图</span></label>
+      <label class="item"><input type="checkbox" data-k="hotel"><span class="txt">酒店订单（韩文地址提前存一份）</span></label>
+      <label class="item"><input type="checkbox" data-k="passport"><span class="txt">护照<span class="note">随身带，别放托运箱</span></span></label>
+
+      <div class="grp">
+        <p class="grp-title">网络与 App</p>
+      </div>
+      <label class="item"><input type="checkbox" data-k="esim"><span class="txt"><span class="k">eSIM 流量卡</span><span class="note">选 SKT 或 LG U+；留意公平使用限制（到量会限速）</span></span></label>
+      <label class="item"><input type="checkbox" data-k="roam"><span class="txt">国内手机号开漫游<span class="note">留着收验证码</span></span></label>
+      <label class="item"><input type="checkbox" data-k="naver"><span class="txt">装好 Naver Map 和 Kakao Map<span class="note">步行导航别用谷歌，路线不准</span></span></label>
+      <label class="item"><input type="checkbox" data-k="taxi-app"><span class="txt">装好 Kakao T（或 k.ride）并绑好境外卡<span class="note">短途不好叫车时直接路边扬招</span></span></label>
+
+      <div class="grp">
+        <p class="grp-title">钱与卡</p>
+      </div>
+      <label class="item"><input type="checkbox" data-k="cash"><span class="txt">换 15–20 万韩元现金</span></label>
+      <label class="item"><input type="checkbox" data-k="dcc"><span class="txt">刷卡时选韩元（KRW）<span class="note">别选人民币，那是 DCC，汇率不划算</span></span></label>
+      <label class="item"><input type="checkbox" data-k="tmoney"><span class="txt">T-money 卡，或先装好 Mobile Tmoney<span class="note">要坐地铁、公交才办；只打车加走路可以跳过。便利店买卡和充值基本只收现金</span></span></label>
+
+      <div class="grp">
+        <p class="grp-title">设备与药品</p>
+      </div>
+      <label class="item"><input type="checkbox" data-k="plug"><span class="txt">转换插头<span class="note">韩国 220V，欧标圆头两脚</span></span></label>
+      <label class="item"><input type="checkbox" data-k="meds"><span class="txt">常用药带上<span class="note">感冒药、肠胃药、止痛药、创可贴</span></span></label>
+      <label class="item"><input type="checkbox" data-k="stop-meds"><span class="txt">术前一周停阿司匹林 / 维生素 E / 鱼油<span class="note">见下方医美那块，以医院说明为准</span></span></label>
+    </div>
+  </section>
+
+  <!-- 2 医美专项 -->
+  <section class="sec">
+    <div class="sec-head"><h2>医美这一趟</h2><span class="hint">单独拎出来，别漏</span></div>
+    <div class="med">
+      <span class="tag">SPA · 去院当天</span>
+      <h3>去医院前</h3>
+      <p class="med-sub">按这个顺序过，最后以医院的书面说明为准。</p>
+      <label class="item"><input type="checkbox" data-k="m-passport"><span class="txt">带护照（登记要用）</span></label>
+      <label class="item"><input type="checkbox" data-k="m-nobare"><span class="txt">出门不化妆、不涂防晒以上的一切</span></label>
+      <label class="item"><input type="checkbox" data-k="m-afterkit"><span class="txt">包里放好帽子、墨镜、口罩<span class="note">术后直接戴上</span></span></label>
+      <label class="item"><input type="checkbox" data-k="m-nohot"><span class="txt">当天不洗热水澡，不喝酒</span></label>
+      <label class="item"><input type="checkbox" data-k="m-stop"><span class="txt">术前一周停阿司匹林 / 维生素 E / 鱼油</span></label>
+      <label class="item"><input type="checkbox" data-k="m-check"><span class="txt">不确定的地方，以医院自己的说明为准</span></label>
+    </div>
+
+    <div class="pharm">
+      <p class="name">附近药店 · 狎鸥亭全世界药店</p>
+      <p class="addr">新沙洞 580 · <span class="pill">全年无休</span></p>
+      <dl class="hours">
+        <dt>平日</dt><dd>09:00 – 20:00</dd>
+        <dt>周六</dt><dd>09:00 – 18:00</dd>
+        <dt>周日</dt><dd>13:00 – 19:00</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3 落地当天 -->
+  <section class="sec">
+    <div class="sec-head"><h2>落地当天</h2><span class="hint">机场到酒店这一段</span></div>
+    <div class="card">
+      <label class="item"><input type="checkbox" data-k="d-data"><span class="txt">开 eSIM，确认有网</span></label>
+      <label class="item"><input type="checkbox" data-k="d-time"><span class="txt">手表手机调时差<span class="note">首尔比北京快 1 小时</span></span></label>
+      <label class="item"><input type="checkbox" data-k="d-map"><span class="txt">打开 Naver Map 试定位和路线</span></label>
+      <label class="item"><input type="checkbox" data-k="d-tmoney"><span class="txt">要坐地铁公交的话，便利店办 T-money 并用现金充值</span></label>
+      <label class="item"><input type="checkbox" data-k="d-taxi"><span class="txt">Kakao T 叫一次车试试，绑卡确认能用</span></label>
+      <label class="item"><input type="checkbox" data-k="d-hotel"><span class="txt">到酒店，把酒店韩文地址和名字存进手机</span></label>
+      <label class="item"><input type="checkbox" data-k="d-hosp"><span class="txt">确认医院预约时间和具体地址</span></label>
+      <label class="item"><input type="checkbox" data-k="d-pharm"><span class="txt">看一眼药店位置，术后按需就近买</span></label>
+    </div>
+  </section>
+
+  <!-- 4 每天随身 -->
+  <section class="sec">
+    <div class="sec-head"><h2>每天随身</h2><span class="hint">出门前扫一眼</span></div>
+    <div class="card">
+      <label class="item"><input type="checkbox" data-k="e-passport"><span class="txt">护照随身</span></label>
+      <label class="item"><input type="checkbox" data-k="e-cash"><span class="txt">现金一万以上 + 卡</span></label>
+      <label class="item"><input type="checkbox" data-k="e-tmoney"><span class="txt">T-money / 手机里的 Mobile Tmoney</span></label>
+      <label class="item"><input type="checkbox" data-k="e-phone"><span class="txt">手机、充电宝、充电线</span></label>
+      <label class="item"><input type="checkbox" data-k="e-warm"><span class="txt">保暖装备<span class="note">12 月下旬约 -5 ~ 3°C，干冷，室内暖气很足，穿脱方便的外套最好</span></span></label>
+      <label class="item"><input type="checkbox" data-k="e-kit"><span class="txt">术后这几天：帽子、墨镜、口罩</span></label>
+    </div>
+  </section>
+
+  <!-- 5 回程前 -->
+  <section class="sec">
+    <div class="sec-head"><h2>回程前</h2><span class="hint">最后一晚过</span></div>
+    <div class="card">
+      <label class="item"><input type="checkbox" data-k="r-meds"><span class="txt">术后用药和药膏补齐、放随身包</span></label>
+      <label class="item"><input type="checkbox" data-k="r-check"><span class="txt">和医院确认术后注意事项和复诊安排</span></label>
+      <label class="item"><input type="checkbox" data-k="r-cash"><span class="txt">剩下的韩元现金处理掉，或留一点做纪念</span></label>
+      <label class="item"><input type="checkbox" data-k="r-tmoney"><span class="txt">T-money 余额退掉 / 用完</span></label>
+      <label class="item"><input type="checkbox" data-k="r-flight"><span class="txt">航班时间、值机入口、坐什么车去机场</span></label>
+      <label class="item"><input type="checkbox" data-k="r-passport"><span class="txt">护照、登机文件、充电线过一遍</span></label>
+    </div>
+  </section>
+
+  <!-- 6 实用小抄 -->
+  <section class="sec">
+    <div class="sec-head"><h2>实用小抄</h2><span class="hint">不用记，看一眼</span></div>
+    <div class="facts">
+      <div class="fact"><div class="lb">小费</div><div class="vl">不用给</div></div>
+      <div class="fact"><div class="lb">餐厅的水</div><div class="vl">默认上冰水</div></div>
+      <div class="fact"><div class="lb">百货商店</div><div class="vl">10:30 – 20:00<br><span style="font-weight:500;color:var(--text2)">周五至周日到 20:30</span></div></div>
+      <div class="fact"><div class="lb">免税店</div><div class="vl">20:00 – 21:00 关</div></div>
+      <div class="fact"><div class="lb">12/25 公休日</div><div class="vl">银行、药店休息</div></div>
+      <div class="fact"><div class="lb">时差</div><div class="vl">比北京快 1 小时</div></div>
+      <div class="fact wide"><div class="lb">12 月下旬天气</div><div class="vl">-5 ~ 3°C，干冷；室内暖气很足</div></div>
+      <div class="fact wide danger"><div class="lb">紧急电话</div><div class="vl">报警 112 · 急救 119</div></div>
+      <div class="fact wide"><div class="lb">步行导航</div><div class="vl">Naver Map / Kakao Map，别用谷歌</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <button class="reset" id="reset">清空勾选</button>
+    <span class="stamp">勾选状态存在本机浏览器</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var KEY = 'seoul-prep-20261221-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type=checkbox][data-k]'));
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ state = {}; }
+  if (state.__all) { boxes.forEach(function(b){ state[b.dataset.k] = true; }); delete state.__all; }
+
+  var totalEl = document.getElementById('total');
+  var doneEl = document.getElementById('done');
+  var fillEl = document.getElementById('fill');
+  totalEl.textContent = boxes.length;
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  }
+  function render(){
+    var n = boxes.filter(function(b){ return b.checked; }).length;
+    doneEl.textContent = n;
+    fillEl.style.width = (boxes.length ? Math.round(n / boxes.length * 100) : 0) + '%';
+  }
+  boxes.forEach(function(b){
+    b.checked = !!state[b.dataset.k];
+    b.addEventListener('change', function(){
+      state[b.dataset.k] = b.checked;
+      save(); render();
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    state = {}; save(); render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
