@@ -8,9 +8,9 @@
 :root{
   --blue:#007AFF; --blue-bg:rgba(0,122,255,.10);
   --green:#34C759; --green-bg:rgba(52,199,89,.14); --green-ink:#1E8E3E;
-  --orange:#FF9500; --orange-bg:rgba(255,149,0,.16); --orange-ink:#A75B00;
-  --red:#FF3B30; --red-bg:rgba(255,59,48,.12); --red-ink:#C3231B;
-  --purple:#AF52DE; --purple-bg:rgba(175,82,222,.12); --purple-ink:#7B2FAA;
+  --orange:#FF9500; --orange-bg:rgba(255,149,0,.15); --orange-ink:#A75B00;
+  --red:#FF3B30; --red-bg:rgba(255,59,48,.11); --red-ink:#C3231B;
+  --purple:#AF52DE; --purple-bg:rgba(175,82,222,.11); --purple-ink:#7B2FAA;
   --ink:#1D1D1F; --ink2:rgba(60,60,67,.66); --ink3:rgba(60,60,67,.42);
   --bg:#F5F5F7; --card:#FFFFFF; --line:rgba(60,60,67,.12);
 }
@@ -18,14 +18,14 @@
 html,body{overflow-x:hidden;max-width:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,"SF Pro Text","SF Pro Display","PingFang SC","Helvetica Neue",system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;padding:0 0 88px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+  -webkit-font-smoothing:antialiased;padding:0 0 92px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
 
 /* Sticky top bar */
 .topbar{position:sticky;top:0;z-index:40;background:rgba(245,245,247,.88);
   -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
   border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar-in{max-width:1060px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:baseline;gap:10px}
 .brand h1{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0}
 .brand span{font-size:12.5px;color:var(--ink2)}
@@ -39,7 +39,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .view{display:none;padding-top:20px}
 .view.on{display:block}
 
-/* Summary + collapsible notes */
+/* Summary */
 .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
 .stat{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .stat b{display:block;font-size:22px;letter-spacing:-.02em}
@@ -49,10 +49,10 @@ body{margin:0;background:var(--bg);color:var(--ink);
 
 .lead{background:var(--card);border-radius:20px;padding:16px 20px;margin-bottom:14px;font-size:14.5px;line-height:1.65;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .lead-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.lead-hint{font-size:13px;color:var(--ink2)}
+.lead-hint{font-size:12.5px;color:var(--ink2)}
 
 details.warn{background:#FFF8EA;border-radius:18px;padding:13px 18px;margin-bottom:22px}
-details.warn summary{cursor:pointer;font-size:14.5px;font-weight:600;color:#8A5A00;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.warn summary{cursor:pointer;font-size:14px;font-weight:600;color:#8A5A00;list-style:none;display:flex;align-items:center;justify-content:space-between}
 details.warn summary::-webkit-details-marker{display:none}
 details.warn ol{margin:10px 0 2px;padding-left:20px;font-size:13.5px;line-height:1.75}
 
@@ -64,21 +64,21 @@ h2{font-size:22px;letter-spacing:-.015em;margin:28px 0 4px}
 .chip{border:0;background:rgba(118,118,128,.12);color:var(--ink);font-size:13px;font-weight:500;padding:7px 13px;border-radius:999px;cursor:pointer;font-family:inherit;transition:all .15s}
 .chip.on{background:var(--ink);color:#fff}
 
-/* Restaurant cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+/* Restaurant cards (Chinese prominent!) */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
 .card{background:var(--card);border-radius:20px;padding:16px 18px 14px 20px;position:relative;
   box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s;border:1.5px solid transparent}
 .card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--green)}
 .card.mid:before{background:var(--orange)}
-.card.no:before{background:rgba(255,59,48,.42)}
+.card.no:before{background:rgba(255,59,48,.38)}
 .card.no{background:#FBFBFD;box-shadow:none}
-.card.no .ko{color:rgba(60,60,67,.82)}
-.card.no .why{color:rgba(60,60,67,.66)}
+.card.no .title-cn{color:rgba(60,60,67,.78)}
+.card.no .why{color:rgba(60,60,67,.65)}
 .card.picked{border-color:rgba(0,122,255,.45);box-shadow:0 4px 16px rgba(0,122,255,.10);background:#fff}
 .card.must{border-color:rgba(255,149,0,.65);box-shadow:0 4px 18px rgba(255,149,0,.14);background:#fff}
 .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.ko{font-size:17.5px;font-weight:700;letter-spacing:-.01em;line-height:1.28}
-.cn{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.title-cn{font-size:18px;font-weight:700;letter-spacing:-.015em;line-height:1.28;color:var(--ink)}
+.title-ko{font-size:12.5px;color:var(--ink2);margin-top:3px}
 .badge{flex:0 0 auto;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap}
 .badge.go{background:var(--green-bg);color:var(--green-ink)}
 .badge.mid{background:var(--orange-bg);color:var(--orange-ink)}
@@ -88,15 +88,11 @@ h2{font-size:22px;letter-spacing:-.015em;margin:28px 0 4px}
 .pill.cat{background:var(--purple-bg);color:var(--purple-ink)}
 .pill.rate{background:rgba(118,118,128,.12);color:#3C3C43}
 .why{font-size:13.5px;line-height:1.58;margin:4px 0 10px}
-.rows{font-size:12.5px;color:var(--ink2);line-height:1.68}
+.rows{font-size:12.5px;color:var(--ink2);line-height:1.68;margin-bottom:10px}
 .rows i{font-style:normal;color:#8E8E93;margin-right:4px}
-.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:7px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
 .links a{font-size:12.5px;color:var(--blue);text-decoration:none}
-
-/* Card selection footer */
 .act{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
-.card .links{margin-bottom:12px}
-.card .rows{margin-bottom:10px}
 .tbtn{flex:1;border:1px solid var(--line);background:#FAFAFC;color:var(--ink);font:600 13px/1 inherit;padding:9px 10px;border-radius:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all .15s}
 .tbtn:hover{background:#F0F0F5}
 .tbtn.on-pick{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -105,8 +101,9 @@ h2{font-size:22px;letter-spacing:-.015em;margin:28px 0 4px}
 
 /* Buttons */
 .btn{border:0;border-radius:12px;font:600 14px/1 inherit;padding:10px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
-.btn.primary{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(0,122,255,.25)}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 2px 10px rgba(0,122,255,.26)}
 .btn.primary:hover{background:#0066D6}
+.btn.lg{font-size:16px;padding:14px 28px;border-radius:14px}
 .btn.soft{background:var(--blue-bg);color:var(--blue)}
 .btn.soft:hover{background:rgba(0,122,255,.16)}
 .btn.ghost{background:rgba(118,118,128,.12);color:var(--ink)}
@@ -121,71 +118,91 @@ h2{font-size:22px;letter-spacing:-.015em;margin:28px 0 4px}
 .short-list{display:flex;flex-direction:column;gap:10px}
 .sitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:#FAFAFC;border:1px solid var(--line);flex-wrap:wrap}
 .sitem.must{background:#FFF9EE;border-color:rgba(255,149,0,.35)}
-.sitem-main{min-width:220px;flex:1}
+.sitem-main{min-width:210px;flex:1}
 .sitem-title{font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .sitem-sub{font-size:12.5px;color:var(--ink2);margin-top:3px;line-height:1.5}
 .sitem-ops{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.empty{text-align:center;padding:34px 16px;color:var(--ink2);font-size:14px;line-height:1.7}
+.empty{text-align:center;padding:30px 16px;color:var(--ink2);font-size:14px;line-height:1.7}
 
-/* Custom restaurant form */
 .add-form{display:grid;grid-template-columns:2fr 1fr 1.2fr 1.2fr auto;gap:8px;align-items:center}
-.add-form input,.add-form select,.field{width:100%;border:1px solid var(--line);background:#fff;color:var(--ink);font:13.5px/1.3 inherit;padding:9px 11px;border-radius:10px;outline:none}
-.add-form input:focus,.add-form select:focus,.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,122,255,.12)}
+.add-form input,.add-form select,.field,.zsel{width:100%;border:1px solid var(--line);background:#fff;color:var(--ink);font:13.5px/1.3 inherit;padding:9px 11px;border-radius:10px;outline:none}
+.add-form input:focus,.add-form select:focus,.field:focus,.zsel:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,122,255,.12)}
 
-/* Planner view */
-.plan-ctrl{background:var(--card);border-radius:20px;padding:16px 20px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.plan-ctrl-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+/* === PLANNER: Clean 2-step flow === */
+/* Step 1: Compact 4-day form */
+.setup-card{background:var(--card);border-radius:24px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-bottom:18px}
+.setup-head{margin-bottom:18px}
+.setup-head h2{margin:0 0 5px;font-size:21px}
+.setup-head p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.5}
+
+.setup-rows{display:flex;flex-direction:column;gap:12px}
+.setup-row{display:grid;grid-template-columns:136px 1fr 1fr;gap:12px;align-items:start;padding:14px 16px;border-radius:16px;background:#F7F7FA}
+.sr-date b{display:block;font-size:16px;letter-spacing:-.01em}
+.sr-date span{display:block;font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.4}
+.sr-half label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.sr-inputs{display:grid;grid-template-columns:145px 1fr;gap:7px}
+.sr-half.muted{opacity:.55}
+.sr-half.muted:focus-within{opacity:1}
+
+.setup-foot{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .switch{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2);cursor:pointer;user-select:none}
 .switch input{width:16px;height:16px;accent-color:var(--blue)}
 
-.dirty-bar{background:#FFF5E0;color:#8A5A00;border:1px solid rgba(255,149,0,.35);border-radius:14px;padding:11px 16px;margin-bottom:14px;display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;font-weight:500}
-.dirty-bar.show{display:flex}
+/* Collapsed itinerary summary bar (Step 2) */
+.summary-bar{background:var(--card);border-radius:20px;padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,.05);margin-bottom:14px}
+.summary-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.summary-top b{font-size:15.5px}
+.summary-days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sday{background:#F7F7FA;border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.55}
+.sday strong{display:block;font-size:13px;margin-bottom:2px;color:var(--ink)}
+.sday span{color:var(--ink2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Action bar above results */
+.res-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.res-bar-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
 .unplaced{background:#FFF2F0;color:#A61D18;border:1px solid rgba(255,59,48,.25);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:13px;line-height:1.65;display:none}
 .unplaced.show{display:block}
 
-.day-card{background:var(--card);border-radius:22px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.05);min-width:0}
-.day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.day-title{display:flex;align-items:baseline;gap:10px}
-.day-title b{font-size:19px;letter-spacing:-.015em}
-.day-title span{font-size:13px;color:var(--ink2)}
-.day-slots-toggle{display:flex;gap:5px;flex-wrap:wrap}
-.slot-pill{border:1px solid var(--line);background:#FAFAFC;color:var(--ink2);font:600 12px/1 inherit;padding:5px 10px;border-radius:999px;cursor:pointer}
-.slot-pill.on{background:var(--blue-bg);border-color:rgba(0,122,255,.35);color:var(--blue)}
+/* Clean Timeline Result Cards */
+.day-res{background:var(--card);border-radius:22px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.day-res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.day-res-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.day-res-title b{font-size:18.5px;letter-spacing:-.015em}
+.day-res-title span{font-size:13px;color:var(--ink2)}
+.slot-toggles{display:flex;gap:5px;flex-wrap:wrap}
+.slot-pill{border:1px solid var(--line);background:#FAFAFC;color:var(--ink2);font:600 11.5px/1 inherit;padding:5px 9px;border-radius:999px;cursor:pointer}
+.slot-pill.on{background:var(--blue-bg);border-color:rgba(0,122,255,.32);color:var(--blue)}
 
-.itin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;padding:14px;background:#F7F7FA;border-radius:16px;min-width:0}
-.itin-box{min-width:0}
-.itin-box label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:6px}
-.zchips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
-.zchip{border:1px solid var(--line);background:#fff;color:var(--ink);font:500 12px/1 inherit;padding:5px 9px;border-radius:999px;cursor:pointer;transition:all .12s}
-.zchip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.timeline{display:flex;flex-direction:column}
+.mrow{display:grid;grid-template-columns:108px 1fr auto;gap:14px;align-items:start;padding:13px 4px;border-bottom:1px solid rgba(60,60,67,.08)}
+.mrow:last-child{border-bottom:0;padding-bottom:4px}
+.mrow.locked{background:#F7FBFF;border-radius:14px;padding:13px 12px;margin:2px -8px;border-bottom-color:transparent}
+.mrow-slot{font-size:13px;font-weight:600;color:var(--ink2);padding-top:2px;white-space:nowrap}
+.mrow-main{min-width:0}
+.mrow-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mrow-cn{font-size:16.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.mrow-ko{font-size:12.5px;color:var(--ink2)}
+.mtag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.mtag.must{background:var(--orange-bg);color:var(--orange-ink)}
+.mtag.pick{background:var(--blue-bg);color:var(--blue)}
+.mtag.auto{background:rgba(118,118,128,.11);color:var(--ink2)}
+.mtag.near{background:var(--green-bg);color:var(--green-ink)}
+.mtag.mid{background:var(--orange-bg);color:var(--orange-ink)}
+.mtag.far{background:var(--red-bg);color:var(--red-ink)}
 
-.meals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;min-width:0}
-.meal{border:1px solid var(--line);border-radius:16px;padding:13px 14px;background:#fff;display:flex;flex-direction:column;gap:7px;position:relative;min-width:0;overflow:hidden}
-.meal.locked{border-color:rgba(0,122,255,.5);background:#F8FBFF}
-.meal.must-slot{border-color:rgba(255,149,0,.55)}
-.meal-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.meal-label{font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.01em}
-.meal-tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px}
-.meal-tag.must{background:var(--orange-bg);color:var(--orange-ink)}
-.meal-tag.pick{background:var(--blue-bg);color:var(--blue)}
-.meal-tag.auto{background:rgba(118,118,128,.12);color:var(--ink2)}
-.meal-name{font-size:16px;font-weight:700;line-height:1.25}
-.meal-cn{font-size:12px;color:var(--ink2)}
-.meal-prox{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:7px;display:inline-flex;align-items:center;gap:4px;width:fit-content}
-.meal-prox.near{background:var(--green-bg);color:var(--green-ink)}
-.meal-prox.mid{background:var(--orange-bg);color:var(--orange-ink)}
-.meal-prox.far{background:var(--red-bg);color:var(--red-ink)}
-.meal-info{font-size:12px;color:var(--ink2);line-height:1.58}
-.meal-book{font-size:11.5px;color:#8A5A00;background:#FFF7E6;padding:5px 8px;border-radius:8px;line-height:1.45}
-.meal-ops{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);display:flex;gap:5px;flex-wrap:wrap;align-items:center}
-.mbtn{border:1px solid var(--line);background:#FAFAFC;color:var(--ink);font:600 11.5px/1 inherit;padding:6px 8px;border-radius:8px;cursor:pointer}
+.mrow-meta{font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.55}
+.mrow-book{display:inline-block;font-size:11.5px;color:#8A5A00;background:#FFF7E6;padding:3px 8px;border-radius:7px;margin-top:5px}
+.mrow-ops{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;align-items:center;padding-top:1px}
+.mbtn{border:1px solid var(--line);background:#FAFAFC;color:var(--ink);font:600 12px/1 inherit;padding:6px 9px;border-radius:8px;cursor:pointer;white-space:nowrap}
 .mbtn:hover{background:#EFEFF4}
 .mbtn.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.meal-sel{width:100%;margin-top:4px;border:1px solid var(--line);background:#FAFAFC;border-radius:8px;padding:5px 7px;font:12px inherit;color:var(--ink2)}
-.meal-empty{color:var(--ink3);font-size:13px;padding:14px 0;text-align:center}
+.picker-pop{margin-top:8px;display:none}
+.picker-pop.show{display:block}
+.picker-pop select{width:100%;max-width:420px;border:1px solid var(--blue);background:#fff;border-radius:9px;padding:7px 10px;font:13px inherit;color:var(--ink)}
+.mrow-empty{font-size:13px;color:var(--ink3);padding-top:2px}
 
-/* Bottom floating dock on selection tab */
+/* Bottom floating dock on browse tab */
 .dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:45;
   background:rgba(29,29,31,.92);color:#fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   border-radius:999px;padding:8px 10px 8px 18px;display:flex;align-items:center;gap:14px;
@@ -199,13 +216,15 @@ h2{font-size:22px;letter-spacing:-.015em;margin:28px 0 4px}
   background:#1D1D1F;color:#fff;font-size:13px;font-weight:500;padding:9px 16px;border-radius:999px;
   box-shadow:0 6px 20px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
-
 .note{font-size:12.5px;color:var(--ink2);line-height:1.7;margin-top:26px;padding:0 4px}
 a{color:var(--blue)}
 
 @media (max-width:860px){
   .stats{grid-template-columns:repeat(3,1fr)}
-  .itin-grid{grid-template-columns:1fr}
+  .setup-row{grid-template-columns:1fr;gap:10px}
+  .summary-days{grid-template-columns:repeat(2,1fr)}
+  .mrow{grid-template-columns:1fr;gap:8px}
+  .mrow-ops{justify-content:flex-start}
   .add-form{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
@@ -213,16 +232,16 @@ a{color:var(--blue)}
   .topbar-in{padding:10px 12px;gap:8px}
   .brand h1{font-size:17px}
   .seg{display:flex;width:100%}
-  .seg button{flex:1;justify-content:center;padding:8px 2px;font-size:11.5px;gap:3px;min-width:0;white-space:nowrap}
+  .seg button{flex:1;justify-content:center;padding:8px 2px;font-size:11.5px;gap:3px;min-width:0}
   .seg .cnt{font-size:10px;padding:1px 4px}
-  .plan-ctrl{padding:14px}
-  .plan-ctrl-left{width:100%;display:flex;flex-wrap:wrap;gap:8px}
-  .plan-ctrl-left .btn{flex:1 1 calc(50% - 4px);font-size:12.5px;padding:10px 8px}
-  .plan-ctrl-left .switch{flex:1 0 100%;width:100%}
-  .day-card{padding:14px}
-  .itin-grid{padding:11px}
+  .setup-card{padding:16px 14px}
+  .setup-row{padding:12px}
+  .sr-inputs{grid-template-columns:1fr}
+  .setup-foot{flex-direction:column;align-items:stretch}
+  .setup-foot .btn.lg{width:100%}
+  .summary-days{grid-template-columns:1fr}
+  .day-res{padding:14px}
   .grid{grid-template-columns:1fr}
-  .meals-grid{grid-template-columns:1fr}
   .add-form{grid-template-columns:1fr}
 }
 </style>
@@ -238,7 +257,7 @@ a{color:var(--blue)}
     <div class="seg" role="tablist">
       <button class="on" data-tab="browse">1. 挑餐厅</button>
       <button data-tab="shortlist">2. 待选清单 <span class="cnt" id="tabPickCnt">0</span><span class="cnt gold" id="tabMustCnt">★0</span></button>
-      <button data-tab="planner">3. 日程排餐厅</button>
+      <button data-tab="planner">3. 排日程</button>
     </div>
   </div>
 </div>
@@ -256,12 +275,12 @@ a{color:var(--blue)}
     </div>
 
     <div class="lead">
-      <b>怎么用这张板：</b>直接在下面每张卡片点 <b>「＋ 待选」</b> 或 <b>「★ 必去」</b>，再切到顶部 <b>「3. 日程排餐厅」</b> 填每天上下午去哪，一键按片区顺路和营业时间帮你排出来。排完哪顿不满意可以锁住满意的、换一家或整版重排；所有勾选都自动存在本地。
+      <b>怎么用：</b>先在下面点 <b>「＋ 加入待选」</b> 或 <b>「☆ 标为必去」</b>，然后点顶部 <b>「3. 排日程」</b> 填 21 到 24 号上下午去哪，一键生成顺路吃喝日程。勾选和排程都会自动存在本地。
       <div class="lead-bar">
         <span class="lead-hint">口碑检索 2026-12-15 · 来源：DiningCode / CatchTable / 米其林指南 / 蓝丝带</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn soft sm" id="btnQuickPreset">一键勾上推荐 8 家</button>
-          <button class="btn ghost sm" id="btnGoPlan1">去填日程排餐厅 →</button>
+          <button class="btn primary sm" id="btnGoPlan1">去填 21–24 号行程 →</button>
         </div>
       </div>
     </div>
@@ -272,17 +291,17 @@ a{color:var(--blue)}
     </details>
 
     <h2>一、你的名单 · 逐家结论</h2>
-    <p class="h2sub">已按推荐度排序：先看 ✓ 合口味，再看 ◐ 看时段；点卡片底部直接勾进待选或必去</p>
+    <p class="h2sub">已按推荐度排好：先看 ✓ 合口味，再看 ◐ 看时段；卡片底部可直接加入待选或标必去</p>
     <div class="chips" id="chips1"></div>
     <div class="grid" id="orig"></div>
 
     <h2>二、每类补充（有背书、不靠排队）</h2>
-    <p class="h2sub">同样可以直接勾进待选或标必去，一起参与日程排程</p>
+    <p class="h2sub">同样可以直接加入待选或标必去，一起参与排程</p>
     <div class="chips" id="chips2"></div>
     <div class="grid" id="adds"></div>
 
     <p class="note">
-      数据说明：Naver 地图 별점 与 카카오맵 星级需登录，本次未抓到数值；评分均来自 DiningCode（小样本已标条数）、CatchTable、米其林指南 2026、Blue Ribbon Survey 2027。营业时间与休店日出发前建议在 Naver 地图复核一次。
+      数据说明：Naver 地图与 KakaoMap 星级需登录，本次未抓到数值；评分均来自 DiningCode（小样本已标条数）、CatchTable、米其林指南 2026、Blue Ribbon Survey 2027。营业时间与休店日出发前建议在 Naver 地图复核一次。
     </p>
   </section>
 
@@ -302,7 +321,7 @@ a{color:var(--blue)}
     <div class="panel">
       <div class="panel-head">
         <h3>✓ 普通待选（按每天路线就近填入）</h3>
-        <span style="font-size:12.5px;color:var(--ink2)">点「设为必去」可升级优先度</span>
+        <span style="font-size:12.5px;color:var(--ink2)">点「设为必去」可提高优先度</span>
       </div>
       <div class="short-list" id="pickList"></div>
     </div>
@@ -313,7 +332,7 @@ a{color:var(--blue)}
         <span style="font-size:12.5px;color:var(--ink2)">逛攻略新看到的店也能加进来一起排</span>
       </div>
       <form class="add-form" id="customForm">
-        <input id="cfName" required placeholder="店名（韩文或中文，如：을밀대）">
+        <input id="cfName" required placeholder="店名（中文或韩文，如：乙密台冷面）">
         <select id="cfCat">
           <option value="韩式">韩式/正餐</option>
           <option value="韩牛">韩牛</option>
@@ -330,7 +349,7 @@ a{color:var(--blue)}
           <option value="nonhyeon">论岘 · 酒店周边</option>
           <option value="seongsu">圣水</option>
           <option value="hannam">汉南 · 梨泰院</option>
-          <option value="sinseol">新设洞 · 东大门</option>
+          <option value="sinseol">东大门 · 新设洞</option>
         </select>
         <select id="cfSlot">
           <option value="lunch,dinner">正餐（午/晚）</option>
@@ -343,61 +362,72 @@ a{color:var(--blue)}
     </div>
   </section>
 
-  <!-- TAB 3: PLANNER -->
+  <!-- TAB 3: PLANNER (Clean 2-step flow) -->
   <section class="view" id="view-planner">
-    <div class="plan-ctrl">
-      <div class="plan-ctrl-left">
-        <button class="btn primary" id="btnGenerate">✨ 按日程自动排餐厅</button>
-        <button class="btn soft" id="btnReroll">🔄 换一版方案（保留已锁）</button>
+    <!-- Step 1: Fill 21-24 AM/PM form -->
+    <div class="setup-card" id="setupCard">
+      <div class="setup-head">
+        <h2>先填一下 12/21 – 12/24 上下午去哪</h2>
+        <p>选片区或直接打具体地点（如：医美医院、圣水逛街、汉南洞），系统会自动按顺路度、营业时间和休店日帮你把餐厅排好。</p>
+      </div>
+      <div class="setup-rows" id="setupRows"></div>
+      <div class="setup-foot">
         <label class="switch">
           <input type="checkbox" id="chkAutoFill">
-          <span>空位自动用未选的高口碑店补齐</span>
+          <span>待选不够时，空位自动用高口碑店补齐</span>
         </label>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn ghost sm" id="btnUnlockAll">🔓 全部解锁</button>
-        <button class="btn ghost sm" id="btnCopyPlan">📋 复制行程发朋友</button>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn ghost sm" id="btnCancelEdit" style="display:none">返回已排日程</button>
+          <button class="btn primary lg" id="btnGenerate">✨ 生成吃喝日程</button>
+        </div>
       </div>
     </div>
 
-    <div class="dirty-bar" id="dirtyBar">
-      <span>你的日程或待选名单刚刚有变动，要按新情况重排吗？（已锁定的餐段不会动）</span>
-      <button class="btn primary sm" id="btnApplyDirty">按新日程重排</button>
-    </div>
+    <!-- Step 2: Generated Schedule View -->
+    <div id="resultArea" style="display:none">
+      <div class="summary-bar">
+        <div class="summary-top">
+          <b>我的 4 天行程</b>
+          <button class="btn soft sm" id="btnEditItin">✏️ 修改上下午安排</button>
+        </div>
+        <div class="summary-days" id="summaryDays"></div>
+      </div>
 
-    <div class="unplaced" id="unplacedBox"></div>
+      <div class="res-bar">
+        <div class="res-bar-left">
+          <button class="btn primary sm" id="btnReroll">🔄 换一版方案（保留已锁）</button>
+          <button class="btn ghost sm" id="btnUnlockAll" style="display:none">🔓 全部解锁</button>
+        </div>
+        <button class="btn soft sm" id="btnCopyPlan">📋 复制整份日程发朋友</button>
+      </div>
 
-    <div id="daysWrap"></div>
-
-    <div style="display:flex;gap:10px;justify-content:center;margin-top:8px">
-      <button class="btn ghost sm" id="btnAddDay">＋ 加一天</button>
-      <button class="btn ghost sm" id="btnResetDays">恢复默认 4 天日程</button>
+      <div class="unplaced" id="unplacedBox"></div>
+      <div id="daysResult"></div>
     </div>
   </section>
 </div>
 
 <div class="dock" id="dock">
   <span>已选 <b id="dockPick">0</b> 家（必去 <b id="dockMust">0</b>）</span>
-  <button id="dockGo">去排日程 →</button>
+  <button id="dockGo">去填行程排餐厅 →</button>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-const D = {"orig": [{"id": "orig_kurarie", "ko": "쿠라리에", "cn": "Kurarie", "cat": "咖啡", "area": "狎鸥亭 · 도산공원", "zone": "apgujeong", "slots": ["afternoon"], "closed": [], "heavy": false, "verdict": "no", "book": "", "why": "2026 年 3 月才开的新店，被韩博叫「핫플 중 핫플」「인플루언서 성지」，平日下午也웨이팅 3–4 队。格调是有的，但正是你不想凑的那波人。", "rates": ["评分没拿到（Naver 抓不到）"], "dish": "테린느 9,500–10,500、아포가토 8,500、빅토리아 케이크 8,800", "price": "人均 1.5–2.5 万", "hours": "10:30–20:30 · 全年无休", "addr": "서울 강남구 언주로 842 1층", "links": [["开业报道", "https://fashionbiz.co.kr/article/224536"]]}, {"id": "orig_woodyzip", "ko": "우디집", "cn": "Woodyzip（原名单 Woodyzip 与 우디집 是同一家）", "cat": "咖啡", "area": "狎鸥亭 · 도산공원", "zone": "apgujeong", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "mid", "book": "建议平日 10:00 开门即到", "why": "原木＋低照度，有「혼자 사색」的评价，格调够。但已是압구정打卡点，周末手写姓名排队；平日 10:00 开门即到最稳。", "rates": ["다이닝코드 4.4 · 17 条"], "dish": "우디집 라떼 6,500、너티크림라떼 7,000、크로와콘 9,800、허니버터 바게트 6,800", "price": "咖啡 5,500–7,000 · 人均 1–2 万", "hours": "10:00–22:00（L.O.21:20）", "addr": "서울 강남구 압구정로46길 32 2층", "links": [["다이닝코드", "https://www.diningcode.com/profile.php?rid=sukYGwD9lmaa"]]}, {"id": "orig_camel_dosan", "ko": "카멜커피 도산 2호점", "cn": "Camel Coffee", "cat": "咖啡", "area": "狎鸥亭 · 도산공원", "zone": "apgujeong", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "mid", "book": "17:30 打烊 · 别下午晚去", "why": "复古造景＋테라스，平日 10–11 点几乎没人。ⓘ 도산 1호점已于 2026-11-08 停业，别导航到旧地址；도산 2호점 17:30 就打烊。", "rates": ["다이닝코드 3.9 · 11 条"], "dish": "카멜커피、도산커피（店限）、카멜라떼、크루아상크림빵", "price": "咖啡 6,000 上下", "hours": "10:00–17:30（别下午晚去）", "addr": "서울 강남구 언주로164길 14-1 1층", "links": [["다이닝코드", "https://www.diningcode.com/profile.php?rid=5fHRDtqNRWSy"], ["官方门店页", "https://cmlandco.kr/Location/"]]}, {"id": "orig_vetiver", "ko": "베티버", "cn": "Vetiver", "cat": "咖啡", "area": "圣水", "zone": "seongsu", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "mid", "book": "建议 10:00 开门即到，13 点后排 30 分钟", "why": "白＋原木＋不锈钢，干净精致那一型。但它是성수「크로플 맛집」榜上店，下午 1 点后排队 30 分钟级；10:00 开门即到。", "rates": ["다이닝코드 4.4 · 13 条"], "dish": "흑임자 크로플 14,000、아이스크림 와플 12,000、흑임자크림라떼 7,000", "price": "人均 1.2–2 万", "hours": "10:00–21:00（금·토 至 22:00）", "addr": "서울 성동구 성덕정11길 18 1층", "links": [["다이닝코드", "https://www.diningcode.com/profile.php?rid=f8KRI3nyBldk"]]}, {"id": "orig_anthracite", "ko": "앤트러사이트", "cn": "Anthracite（已停业 · 不可排）", "cat": "咖啡", "area": "汉南店已停业", "zone": "none", "slots": [], "closed": [0, 1, 2, 3, 4, 5, 6], "heavy": false, "verdict": "no", "closedForever": true, "book": "", "why": "한남점 2025-08-28 已停业，성수没有店；现存연희 / 서교 / 합정 全不在你的活动圈。从清单里划掉。", "rates": [], "dish": "", "price": "", "hours": "汉南店已停业", "addr": "（한남점 종료）", "links": [["官方 visit", "https://anthracitecoffee.com/visit"]]}, {"id": "orig_hongbaksa", "ko": "홍박사생고기 강남점", "cn": "洪博士韩牛 江南店", "cat": "韩牛", "area": "论岘 · 鹤洞", "zone": "nonhyeon", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "mid", "book": "建议 Catchtable 订包间 · 避晚高峰", "why": "包间＋铜器＋柔和灯光有格调，24 小时、有代客泊车。但 2026-11-18 성시경《먹을텐데》刚播 → 晚高峰会满；选平日或 22 点后。", "rates": ["다이닝코드 4.7（仅 3 人评）"], "dish": "1++ 한우 생고기、통안창살、육사시미、한우설렁탕 14,000", "price": "꽃등심 48,000/100g · 人均约 15 万", "hours": "24 小时 · 무료 발렛 · 콜키지 20,000/병", "addr": "서울 강남구 도산대로 176 1층", "links": [["다이닝코드", "https://www.diningcode.com/profile.php?rid=oGjo2ldwp7RF"], ["Catchtable", "https://app.catchtable.co.kr/ct/shop/hong_meat"]]}, {"id": "orig_tak", "ko": "탉 TAK", "cn": "（야키토리 · 장작구이）", "cat": "烧鸟", "area": "압구정로데오", "zone": "apgujeong", "slots": ["dinner"], "closed": [0], "heavy": true, "verdict": "go", "book": "每天只接 2 桌 · 必须立刻 Catchtable 抢", "why": "私密、安静、一天只接两桌（厅 1 桌、房 1 桌），根本不用排队——但 2026-10 起转私宴制，코스 15 万/人，得立刻去 Catchtable 抢。", "rates": ["无公开评分"], "dish": "장작구이 통닭「동양탉」、닭간 파테 모나카、꼬치、닭개장", "price": "코스 150,000/人", "hours": "18:00–23:00 · 周日休", "addr": "서울 강남구 언주로168길 24 1층 102호", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/TAK_SEOUL"]]}, {"id": "orig_boseung", "ko": "보승회관 압구정로데오역점", "cn": "Boseung hall（其实是보승회관 连锁）", "cat": "汤饭", "area": "압구정로데오", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "no", "book": "无需预约 · 24 小时备用", "why": "不是你想象的土豆汤专门店，是 1987 年起的국밥连锁，旋转快不用等、24 小时，但白天的국밥店谈不上格调——当深夜解酒备用。", "rates": ["다이닝코드 4.5（3 人评）"], "dish": "뼈감자탕 32,000（2–3 人）、항정수육국밥 13,000", "price": "11,000–13,000", "hours": "24 小时", "addr": "서울 강남구 언주로172길 53 1층", "links": [["다이닝코드", "https://www.diningcode.com/profile.php?rid=EGD1zS6FyEr1"]]}, {"id": "orig_myeonseoul", "ko": "면서울", "cn": "Myeonseoul", "cat": "面", "area": "압구정로데오", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [0], "heavy": false, "verdict": "mid", "book": "Catchtable 预约 · BT 15:00–17:00", "why": "2026 米其林必比登，店内干净安静；《黑白厨师》김도윤 带火后高峰要等 10 分–1 小时，可以 Catchtable 预约、避开饭点。", "rates": ["다이닝코드 4.2 · 21 条", "2026 미슐랭 빕구르망"], "dish": "골동면 17,000、안성제면 16,000、생들기름면 14,000", "price": "人均 1.5–2 万", "hours": "월–토 11:00–22:00（BT 15–17）· 周日休", "addr": "서울 강남구 선릉로 805 1층", "links": [["Michelin", "https://guide.michelin.com/us/en/seoul-capital-area/kr-seoul/restaurant/myeon-seoul"]]}, {"id": "orig_apgu_meat", "ko": "압구정육식당", "cn": "狎鸥亭肉店总店", "cat": "韩牛", "area": "狎鸥亭", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "可电话预约 · 콜키지 免费", "why": "开在小区商场地下，街坊常客为主，安静、几乎不排、可电话订、콜키지 무료。肉好；装修是「정육식당」级别，不精致。", "rates": ["评分没拿到"], "dish": "1++ 한우 특수부위 모듬 500g 190,000、소 반마리 400g 126,000", "price": "人均 5–10 万", "hours": "11:00–23:00", "addr": "서울 강남구 압구정로29길 69 지하 1층", "links": [["Naver blog 后记", "https://blog.naver.com/2jlog/223304303949"]]}, {"id": "orig_touratour", "ko": "투아투아", "cn": "Tour à tour", "cat": "早午餐", "area": "압구정로데오", "zone": "apgujeong", "slots": ["morning", "lunch"], "closed": [], "heavy": false, "verdict": "no", "book": "18:00 关门 · 周末排队", "why": "南法乡村风、天然酵母酸面包，但 IG 17 万粉，正是「流行打卡店」本人；周末排队。", "rates": ["다이닝코드 77 分", "테이블링 3.2 · 23 条"], "dish": "어니언스프 18,000、트리플치즈 샌드위치 16,500、사와도우", "price": "人均 1.5–2.5 万", "hours": "09:00–18:00（금–일 至 19:00）", "addr": "서울 강남구 압구정로48길 34 1층", "links": [["다이닝코드", "https://www.diningcode.com/profile.php?rid=AN3OfjYUbvS5"]]}, {"id": "orig_byeongangsoe", "ko": "압구정변강쇠떡볶이", "cn": "卞康釗辣炒年糕", "cat": "辣炒年糕", "area": "论岘 · 江南区厅", "zone": "nonhyeon", "slots": ["lunch", "afternoon"], "closed": [0], "heavy": false, "verdict": "no", "book": "BT 13:30–14:10 · 不卖酒", "why": "노포 분식，狭小、不卖酒、晚上满座加 30 分钟队——要「格调」这条就过掉；只想吃传统쌀떡볶이再去。", "rates": ["다이닝코드 4.5 · 18 条"], "dish": "가래떡 떡볶이、떡튀순 9,000、찹쌀순대", "price": "人均 5,000–10,000", "hours": "월–토 11:30–23:30 · 周日休", "addr": "서울 강남구 도산대로46길 21 한진로즈힐 상가 117호", "links": [["다이닝코드", "https://www.diningcode.com/profile.php?rid=iRC6XTNh9tDu"]]}, {"id": "orig_ggupdang", "ko": "꿉당 신사본점", "cn": "Ggupdang", "cat": "烤猪肉", "area": "신사역 5번 출구", "zone": "apgujeong", "slots": ["dinner"], "closed": [], "heavy": true, "verdict": "no", "book": "只能现场排 · 平日 15:00 开 · 2 人起", "why": "米其林必比登＋蓝丝带，肉是真好；但只能现场排、周末 1 小时起，20–30 岁＋外国客扎堆，正是你说的那种。", "rates": ["Catchtable 4.5 · 1,814 条", "미슐랭 빕구르망 · 블루리본"], "dish": "15 日熟成 KOKUMI 목살 18,000–19,000、꿉살、트러플 짜파게티", "price": "人均 4–5 万", "hours": "15:00–22:50（周末 12:00 开）· 2 人起", "addr": "서울 서초구 강남대로 615 1층", "links": [["Michelin", "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/ggupdang"]]}, {"id": "orig_jikhwa", "ko": "직화장인 신사점", "cn": "直火匠人 新沙店", "cat": "烤猪肉", "area": "新沙", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "可 Catchtable / Naver 预约 · BT 14:30–16:30", "why": "你名单里最合的一家：可 Catchtable 预约、灯暖位宽、店员代烤、价位不虚。", "rates": ["Catchtable 4.7 · 87 条"], "dish": "돈마구로（왕겨 훈연）、꽃화목살 17,000、껍삼겹 17,000、장인모듬 72,000", "price": "人均 1–4 万", "hours": "平日 11:30–22:00（BT 14:30–16:30）· 周末 12:00–22:00", "addr": "서울 강남구 도산대로1길 62 1층 102호", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/jikamastersinsa"]]}, {"id": "orig_obongjip", "ko": "오봉집 성수점", "cn": "五福家（其实是오봉집 连锁）", "cat": "韩式", "area": "圣水 · 뚝섬", "zone": "seongsu", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "no", "book": "BT 15:00–17:00", "why": "不是面馆：是 38 年历史连锁，직화낙지볶음＋보쌈＋쟁반막국수。评分很高（Naver 4.87 / 2,207 条，但有写评价送服务）——份量大、회식 气氛，离「格调」远。", "rates": ["Naver 4.87 · 2,207 条（转载）"], "dish": "낙지오봉스페셜 59,000（2–3 人）", "price": "人均 2–3 万", "hours": "11:00–22:00（周末 12:00 开）", "addr": "서울 성동구 상원4길 11 1층", "links": [["官网", "https://www.obongzip.com/"]]}, {"id": "orig_samwon", "ko": "삼원가든 本店", "cn": "三元花园 总店", "cat": "韩牛", "area": "狎鸥亭", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "必须提前 Catchtable / 电话预约 · BT 14:30–17:30", "why": "你名单里资历最硬的一家：Naver 4.18（3,954 条）＋2026 米其林入选＋蓝丝带 3 个。庭园＋韩屋门楼，客群是家庭、长辈、商务。必须预约；周末满。", "rates": ["Naver 4.18 · 3,954 条", "미슐랭 2026 收录", "블루리본 3개"], "dish": "삼원 전통 양념갈비 65,000（200g）、한우 생불고기 58,000、한우 불고기 정식 55,000（平日午市）", "price": "人均 10–30 万 · 룸차지 30,000", "hours": "11:30–21:30（BT 14:30–17:30）", "addr": "서울 강남구 언주로 835", "links": [["Michelin", "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/samwon-garden"], ["Catchtable", "https://app.catchtable.co.kr/ct/shop/samwongarden"]]}, {"id": "orig_sinsoldon", "ko": "신솔돈 sinsoldon", "cn": "新设洞（不是东大门站）", "cat": "烤猪肉", "area": "동대문구 신설동", "zone": "sinseol", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "no", "book": "可电话 010-8313-8859 预约", "why": "黑木＋松树中庭的烤肉店，味道口碑好；但 2024 年靠网红爆红，博客写「比韩国人还多外国人」，年轻＋游客为主。", "rates": ["Naver 评价 404 条（无星级）", "AutoReserve 4.40 · 82 条"], "dish": "뼈삼겹살 18,000（150g）、항정살 20,000、솔하이볼 9,000", "price": "人均 5–10 万", "hours": "11:00–22:30", "addr": "서울 동대문구 하정로5길 1 1층", "links": [["Instagram", "https://www.instagram.com/sinsoldon_kr/"]]}, {"id": "orig_namsan", "ko": "남산막창", "cn": "南山肥肠", "cat": "烤猪肉", "area": "梨泰院 · 보광동", "zone": "hannam", "slots": ["dinner"], "closed": [], "heavy": true, "verdict": "mid", "book": "4 人起 IG DM 预约＋1 万/人押金 · 仅 6 桌", "why": "味道是第一梯队（가로막살 20,000、18 种小菜）。但只有 6 张桌，4 人起才收 IG DM 预约＋每人 1 万押金，迟到 1 分钟可能取消；氛围是「서민적」。凑得齐 4 人再订。", "rates": ["Naver 评价 753 条", "다이닝코드 4.3 · 5 条"], "dish": "가로막살（통갈매기살）20,000、대구생막창 18,000、가브리살 23,000", "price": "人均 3–5 万", "hours": "15:00–01:00（L.O. 00:00）", "addr": "서울 용산구 장문로 81 1층", "links": [["Instagram", "https://www.instagram.com/namsan_2918/"]]}], "adds": [{"id": "add_mstable", "ko": "커피엠스테이블 청담본점", "cn": "Coffee M Stable", "cat": "咖啡", "area": "청담", "zone": "cheongdam", "slots": ["morning", "afternoon"], "closed": [0], "heavy": false, "verdict": "go", "book": "平日 08:30 开 · 周日休", "why": "藏在청담골목的手冲烘焙馆，灯光偏暗、安静、能好好说话；手冲选豆是强项，外国人老客多。平日 08:30 开。", "rates": ["韩博「조용하고 대화하기 편함」"], "dish": "手冲 8,000–12,000", "price": "人均 1–1.5 万", "hours": "월–금 08:30–19:00 · 토 10:00–19:00 · 日休", "addr": "서울 강남구 도산대로94길 20", "links": [["韩博后记", "https://blog.naver.com/PostView.naver?blogId=ellyfly&logNo=224457967287"], ["官网", "https://coffeemstable.co.kr/"]]}, {"id": "add_lowide", "ko": "로와이드 LOWIDE 압구정", "cn": "", "cat": "咖啡", "area": "압구정역 5 号出口", "zone": "apgujeong", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "go", "book": "08:00 开门 · 早午餐到 14:00", "why": "08:00 开门的大空间烘焙카페，早午餐 08:00–14:00，位多不用抢；早上去最稳。", "rates": [], "dish": "早午餐 · 베이커리", "price": "早午餐 1.5–2.5 万", "hours": "每日 08:00–20:00", "addr": "서울 강남구 압구정로 146 1,2층", "links": [["官网", "https://lowide.co.kr/lowide"]]}, {"id": "add_blackpotion", "ko": "블랙포션 Black Potion", "cn": "", "cat": "咖啡", "area": "신사동 골목", "zone": "apgujeong", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "go", "book": "平日 08:00 开", "why": "小咖啡店、08:00 开，本地上班族节奏，不是打卡队形。", "rates": [], "dish": "咖啡 4,500–6,000", "price": "人均 7,000–1 万", "hours": "평일 08:00–20:00 · 토 08:00–19:00 · 일 12:00–18:00", "addr": "서울 강남구 압구정로28길 48", "links": [["韩博", "https://m.blog.naver.com/smjuly/223609736706"]]}, {"id": "add_hannam_atelier", "ko": "한남작업실", "cn": "Hannam Atelier", "cat": "咖啡", "area": "한남 · 한강진역", "zone": "hannam", "slots": ["afternoon"], "closed": [], "heavy": false, "verdict": "go", "book": "11:00 开门", "why": "独栋＋露台，是摄影师、金工、漆艺家的「작업실＋카페」，安静有格调；앤트러사이트 한남关门后的替代。", "rates": ["다이닝코드 75 分"], "dish": "韩式甜品 · 咖啡", "price": "人均 1.2–2 万", "hours": "每日 11:00–22:00（L.O. 21:30）", "addr": "서울 용산구 이태원로55나길 7 1층", "links": [["韩博", "https://m.blog.naver.com/eatslove/223084599410"]]}, {"id": "add_woolf", "ko": "울프소셜클럽 Woolf Social Club", "cn": "", "cat": "咖啡", "area": "한남대로", "zone": "hannam", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "go", "book": "周一至周五 08:00 开", "why": "英式文学感咖啡＋派，周一至周五 08:00 开（早上能坐的稀缺选项），周末 12:00 才开。", "rates": [], "dish": "咖啡/茶 4,000–7,000 · 파이", "price": "人均 7,000–1 万", "hours": "월–금 08:00–20:00 · 토·일 12:00 起", "addr": "서울 용산구 한남대로 158", "links": [["官方 IG", "https://www.instagram.com/woolfsocialclub/"]]}, {"id": "add_lowkey", "ko": "로우키 성수 Lowkey", "cn": "", "cat": "咖啡", "area": "圣水 · 성수역 4 号出口", "zone": "seongsu", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "go", "book": "10:00 开门", "why": "2018 年起的성수老牌烘焙馆，咖啡优先，比圣水网红店排队压力小。", "rates": ["다이닝코드 4.6"], "dish": "라떼 6,500 · 手冲", "price": "人均 8,000–1.2 万", "hours": "每日 10:00–20:00（L.O. 19:40）", "addr": "서울 성동구 연무장3길 6 1층·B1", "links": [["官网", "https://lowkeycoffee.com/store"]]}, {"id": "add_stetch", "ko": "스테치 Stetch", "cn": "", "cat": "咖啡", "area": "圣水 · 성수역 3 号出口", "zone": "seongsu", "slots": ["afternoon"], "closed": [], "heavy": false, "verdict": "go", "book": "11:00 开 · 座位少而安静", "why": "缝纫机主题、还能顺手改衣服；两层、位少、安静，不是拍照型大카페。", "rates": [], "dish": "아메리카노 4,500 · 라떼 5,000", "price": "人均 7,000–1 万", "hours": "평일 11:00–22:00 · 주말 11:00–21:00", "addr": "서울 성동구 연무장9길 6 2층", "links": [["韩博", "https://blog.naver.com/almiwow/223469043403"]]}, {"id": "add_camel_seongsu", "ko": "카멜커피 성수 본점", "cn": "", "cat": "咖啡", "area": "圣水 · 성덕정", "zone": "seongsu", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "go", "book": "18:00 打烊 · 与 베티버 同街区", "why": "就在베티버同街区，限定성수커피、앙버터；把 camel 和 베티버 并进同一次散步。", "rates": [], "dish": "성수커피 5,500–7,000", "price": "人均 7,000–1.2 万", "hours": "每日 10:00–18:00（L.O. 17:30）", "addr": "서울 성동구 성덕정19길 6 1층", "links": [["官方门店页", "https://cmlandco.kr/Location/"]]}, {"id": "add_woosalon", "ko": "우살롱", "cn": "牛 Salon", "cat": "韩牛", "area": "狎鸥亭", "zone": "apgujeong", "slots": ["dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "必须 Catchtable 预约 · 全包间 · 免开瓶费", "why": "全席私包间，1++ 熟成한우，服务员代烤，콜키지 免费——要「格调＋不被打扰」选这家。예약 필수。", "rates": ["다이닝코드 맛 5.0"], "dish": "대표 모듬 330,000", "price": "人均 17.5 万起", "hours": "예약제", "addr": "서울 강남구 압구정로32길 24 지하 1층", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/woosalon"]]}, {"id": "add_surin", "ko": "수린", "cn": "", "cat": "韩牛", "area": "狎鸥亭", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [0], "heavy": true, "verdict": "go", "book": "Catchtable 预约 · 周日休", "why": "韩牛오마카세，有房有吧台，周日休；午市 99,000、晚市 180,000，午餐性价比好。", "rates": ["예약제"], "dish": "한우 오마카세", "price": "런치 99,000 · 디너 180,000", "hours": "일요일 휴무", "addr": "서울 강남구 언주로164길 23 3층", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/surin"]]}, {"id": "add_eunwoo", "ko": "은우 논현점", "cn": "", "cat": "韩牛", "area": "论岘", "zone": "nonhyeon", "slots": ["dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "Catchtable 预约", "why": "韩牛다이닝바，3 周冷藏熟成，员工代烤，有露台和包间；Catchtable 4.7（142 条）口评稳。", "rates": ["Catchtable 4.7 · 142 条"], "dish": "韩牛 구이", "price": "人均 7.9 万起", "hours": "晚市为主（出发前确认）", "addr": "서울 강남구 봉은사로29길 12 2층", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/eunwoo"]]}, {"id": "add_hanwoori", "ko": "한우리 本店", "cn": "", "cat": "韩牛", "area": "论岘 · 도산공원 사거리", "zone": "nonhyeon", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "可 Naver 预约 · 平日 BT 14:30–17:30", "why": "1981 年开的老店，蓝丝带 1 个；有房、可 Naver 预约，带长辈/商务那种，比삼원가든便宜一档、观光客少。", "rates": ["Naver 评价 1,498 条", "블루리본 1개"], "dish": "한우 버섯국수전골 37,000、한우 로스편채 56,000", "price": "人均 6–10 万", "hours": "11:30–22:00（平日 BT 14:30–17:30）", "addr": "서울 강남구 도산대로 304", "links": [["다이닝코드", "https://www.diningcode.com/profile.php?rid=ajgZg0y2C4HS"]]}, {"id": "add_byeokje", "ko": "벽제갈비 더청담", "cn": "", "cat": "韩牛", "area": "청담", "zone": "cheongdam", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "必须 Catchtable 预约 · 全包间 · BT 15–17:30", "why": "蓝丝带 3 个、全席包间，Catchtable 4.6（1,253 条）——预算放开时的最高档选择。", "rates": ["Catchtable 4.6 · 1,253 条", "블루리본 3개"], "dish": "설화한우생갈비 160,000（200g）、런치코스 120,000", "price": "人均 15 万起的级别", "hours": "11:30–22:00（BT 15:00–17:30）", "addr": "서울 강남구 도산대로81길 25 1층", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/byeokjecd"]]}, {"id": "add_sumi", "ko": "야키토리 스미", "cn": "", "cat": "烧鸟", "area": "압구정로데오", "zone": "apgujeong", "slots": ["dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "Catchtable 预约 · 18:00 起", "why": "광주 토종닭 코스 70,000（일품 4·꼬치 8·야채 2·식사·디저트），예약제、不用排。", "rates": [], "dish": "토종닭 코스", "price": "70,000/人", "hours": "每日 18:00–24:00", "addr": "서울 강남구 압구정로46길 26 2층", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/yakitori_sumi"]]}, {"id": "add_koshun", "ko": "야키토리 코슌", "cn": "", "cat": "烧鸟", "area": "압구정", "zone": "apgujeong", "slots": ["dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "Catchtable 预约 · 18:00 起", "why": "닭 오마카세 68,000（半套 38,000），清酒单不错；Catchtable 4.5（186 条）。", "rates": ["Catchtable 4.5 · 186 条"], "dish": "닭 오마카세", "price": "68,000 / 38,000", "hours": "18:00–24:00", "addr": "서울 강남구 언주로153길 14 2층", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/ko_shun"]]}, {"id": "add_shinmi", "ko": "신미식당", "cn": "", "cat": "汤饭", "area": "狎鸥亭", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [6], "heavy": false, "verdict": "mid", "book": "周六休 · BT 15–17 · 午市较稳", "why": "압구정 20 多年的老店，감자탕＋솥뚜껑 삼겹살；성시경 介绍后又热了，周六休，午市去。", "rates": ["네이버 후기 다수"], "dish": "감자탕 · 솥뚜껑 생삼겹살", "price": "人均 1.5–3 万", "hours": "11:00–22:00（BT 15–17）· 周六休", "addr": "서울 강남구 압구정로 214", "links": [["다이닝코드", "https://www.diningcode.com/profile.php?rid=a9vPqpHf2l07"]]}, {"id": "add_samsam", "ko": "삼삼뼈국 압구정점", "cn": "", "cat": "汤饭", "area": "압구정", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "go", "book": "随到随吃", "why": "干净现代风뼈국，加미나리、우거지，午市清淡热汤很舒服。", "rates": [], "dish": "맑은 뼈국 11,500 · 얼큰 12,000", "price": "人均 1.2–1.5 万", "hours": "11:00–22:00", "addr": "서울 강남구 논현로167길 11 1층 102호", "links": [["다이닝코드", "https://www.diningcode.com/profile.php?rid=cu9UNPVsa6Zr"]]}, {"id": "add_garam", "ko": "가람국시", "cn": "", "cat": "面", "area": "청담", "zone": "cheongdam", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "go", "book": "可 Catchtable 预约", "why": "13 年连续蓝丝带，멸치칼국수 12,000；简单一碗面但资历硬。", "rates": ["블루리본 13 年连续"], "dish": "멸치칼국수 12,000 · 소고기칼국수 13,000", "price": "人均 1.2–1.5 万", "hours": "11:00–21:30", "addr": "서울 강남구 선릉로152길 15 1층", "links": [["블루리본", "https://www.bluer.co.kr/restaurants/3889"]]}, {"id": "add_hansung", "ko": "한성칼국수 논현본점", "cn": "", "cat": "面", "area": "论岘", "zone": "nonhyeon", "slots": ["lunch", "dinner"], "closed": [6], "heavy": false, "verdict": "go", "book": "周六休", "why": "1983 年开，칼국수 12,000，수육、모둠전；老派本地店，游客少。", "rates": ["다이닝코드 맛 4.6"], "dish": "칼국수 12,000 · 수육", "price": "人均 1.2–2 万", "hours": "11:30–21:50 · 周六休", "addr": "서울 강남구 언주로148길 14 2층", "links": [["다이닝코드", "https://www.diningcode.com/profile.php?rid=84i7shf6Mw6S"]]}, {"id": "add_daeyeop", "ko": "대엽 성수", "cn": "", "cat": "面", "area": "圣水 · 서울숲역", "zone": "seongsu", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "mid", "book": "建议提前 3–4 天 Catchtable 订早场 · BT 15–17:30", "why": "平壤冷面＋이북음식，蓝丝带收录；空间风格化但 20–30 岁客多，建议 Catchtable 订早场。", "rates": ["블루리본 2026 收录"], "dish": "평양냉면 13,000 · 어복쟁반 59,000", "price": "人均 1.3–3 万", "hours": "11:30–22:00（BT 15–17:30）", "addr": "서울 성동구 왕십리로2길 36 1층 3호", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/daeyeop"]]}, {"id": "add_mossgarden", "ko": "모스가든", "cn": "", "cat": "早午餐", "area": "论岘", "zone": "nonhyeon", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "go", "book": "Catchtable 预约 · 有独立房", "why": "小庭院＋露台，欧式早午餐，有独立房；Catchtable 701 条评价——安静型。", "rates": ["Catchtable 701 条"], "dish": "유러피안 브런치", "price": "人均 2–3 万", "hours": "월–토 11:30–22:00 · 일 11:00–20:00", "addr": "서울 강남구 논현로139길 12", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/mossgarden"]]}, {"id": "add_kuiper", "ko": "카이퍼 청담", "cn": "", "cat": "早午餐", "area": "청담 · 도산공원", "zone": "cheongdam", "slots": ["lunch", "dinner"], "closed": [2], "heavy": false, "verdict": "go", "book": "周二休（12/22 休）· Catchtable 预约 · BT 15–17", "why": "露台早午餐＋酒，有包间，화요일 휴무（12/22 周二不开）。", "rates": [], "dish": "브런치 & 와인", "price": "人均 2–3 万", "hours": "11:00–23:00（BT 15–17）· 周二休", "addr": "서울 강남구 도산대로50길 17", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/kuiperfnb"]]}, {"id": "add_seogangsoe", "ko": "서강쇠떡볶이 압구정로데오본점", "cn": "", "cat": "辣炒年糕", "area": "압구정로데오", "zone": "apgujeong", "slots": ["lunch", "afternoon"], "closed": [], "heavy": false, "verdict": "mid", "book": "随到随吃", "why": "40 年从摊子起家，가래떡 떡볶이，被叫「서울三大」之一；干净、排队少，但仍是분식。", "rates": [], "dish": "섞어 2줄 6,000", "price": "人均 5,000–1 万", "hours": "11:00–22:00", "addr": "서울 강남구 압구정로50길 22", "links": [["다이닝코드", "https://www.diningcode.com/profile.php?rid=ofO7b387j7dB"]]}, {"id": "add_mapo", "ko": "원조마포소금구이 강남점", "cn": "", "cat": "烤猪肉", "area": "압구정", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "Catchtable 预约 · BT 16–17", "why": "30 年老店，소금구이，艺人常客；콜키지 20,000。比꿉당好订、没那么年轻。", "rates": [], "dish": "소금구이 · 「묻지마」", "price": "人均 3–5 万", "hours": "12:00–22:00（BT 16–17）", "addr": "서울 강남구 압구정로 110 화인빌딩", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/wonjomapo_gangnam"]]}, {"id": "add_hyundai", "ko": "현대정육식당", "cn": "", "cat": "烤猪肉", "area": "청담", "zone": "cheongdam", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "mid", "book": "开到凌晨 5 点", "why": "청담노포，삼겹살＋김치찌개，人均 1.2 万级，开到凌晨 5 点；装修朴素。", "rates": ["다이닝코드 맛 4.4"], "dish": "삼겹살 · 김치찌개 · 제육", "price": "人均 1.2 万起", "hours": "11:00–次日 05:00", "addr": "서울 강남구 선릉로146길 5", "links": [["다이닝코드", "https://www.diningcode.com/profile.php?rid=qFdBCFkViNZZ"]]}, {"id": "add_modam", "ko": "모담 이태원점", "cn": "（Mondrian 酒店 1F）", "cat": "韩式", "area": "梨泰院", "zone": "hannam", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "go", "book": "Naver 预约 · BT 15–17", "why": "五星酒店里的现代韩定食：独立包间、桌距宽、安静，家宴·商务为主。要「格调＋安静」最稳的一家。", "rates": ["다이닝코드 맛 5.0", "Naver 评价 418 条"], "dish": "모담상 79,000 · 1++ 한우채끝정식 69,000", "price": "定食 29,000–109,000", "hours": "每日 11:00–21:00（BT 15–17）", "addr": "서울 용산구 장문로 23 몬드리안 호텔 1층", "links": [["다이닝코드", "https://www.diningcode.com/profile.php?rid=0HUnt8cSb5aY"]]}, {"id": "add_seongsu_onsil", "ko": "성수온실", "cn": "", "cat": "韩式", "area": "圣水", "zone": "seongsu", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "go", "book": "建议提前确认座位", "why": "퓨전한식，蓝丝带；Naver 4.9 / 7,197 条，评价量大且极高。", "rates": ["Naver 4.9 · 7,197 条"], "dish": "퓨전한식", "price": "人均 2–4 万", "hours": "11:30–21:00", "addr": "서울 성동구 성수동", "links": []}], "fix": [["Woodyzip 和 우디집", "是同一家（WOODYZIP），你名单里第 2 和第 4 重复了；要去的在 압구정 도산공원（성수 老地址多家标已迁/停业）。"], ["Camel", "是카멜커피。도산 1호점 2026-11-08 已停业，去 도산 2호점（언주로164길 14-1）；성수本店在 베티버 同街区。"], ["Anthracite", "한남점 2025-08-28 停业，也没有성수店；现只剩연희/서교/합정，全不在你活动圈。"], ["五福家（面）", "韩文是오봉집 성수점，38 年连锁，卖낙지볶음＋보쌈＋쟁반막국수，不是面馆。"], ["신솔돈 / 보승회관", "신솔돈在신설동（不是东大门站）；Boseung hall 是보승회관 국밥连锁。"]]};
-const STORE_KEY = 'seoul-food-planner-202612-v2';
+const D = {"orig": [{"id": "orig_kurarie", "cn": "Kurarie 咖啡", "ko": "쿠라리에", "cat": "咖啡", "area": "狎鸥亭 · 岛山公园", "zone": "apgujeong", "slots": ["afternoon"], "closed": [], "heavy": false, "verdict": "no", "book": "", "why": "2026 年 3 月才开的新店，被韩博叫「网红圣地」，平日下午也排 3–4 队。格调是有的，但正是你不想凑的那波人。", "rates": ["Naver 星级未公开"], "dish": "法式冻派 9,500–10,500、阿芙佳朵 8,500、维多利亚蛋糕 8,800", "price": "人均 1.5–2.5 万", "hours": "10:30–20:30 · 全年无休", "addr": "서울 강남구 언주로 842 1층", "links": [["开业报道", "https://fashionbiz.co.kr/article/224536"]]}, {"id": "orig_woodyzip", "cn": "Woodyzip 木屋咖啡", "ko": "우디집", "cat": "咖啡", "area": "狎鸥亭 · 岛山公园", "zone": "apgujeong", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "mid", "book": "建议平日 10:00 开门即到", "why": "原名单 Woodyzip 与 우디집 是同一家。原木＋低照度，有「适合独处」的评价，格调够；但已是狎鸥亭打卡点，周末要手写排队，平日 10:00 开门到最稳。", "rates": ["DiningCode 4.4 · 17 条"], "dish": "招牌拿铁 6,500、坚果奶油拿铁 7,000、牛角甜筒 9,800、蜂蜜黄油法棍 6,800", "price": "咖啡 5,500–7,000 · 人均 1–2 万", "hours": "10:00–22:00（L.O.21:20）", "addr": "서울 강남구 압구정로46길 32 2층", "links": [["DiningCode", "https://www.diningcode.com/profile.php?rid=sukYGwD9lmaa"]]}, {"id": "orig_camel_dosan", "cn": "Camel 骆驼咖啡（岛山 2 号店）", "ko": "카멜커피 도산 2호점", "cat": "咖啡", "area": "狎鸥亭 · 岛山公园", "zone": "apgujeong", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "mid", "book": "17:30 打烊 · 别下午晚去", "why": "复古造景＋露台，平日 10–11 点几乎没人。注意岛山 1 号店已于 2026-11-08 停业，别导错旧地址；2 号店 17:30 就打烊。", "rates": ["DiningCode 3.9 · 11 条"], "dish": "招牌 Camel 咖啡、岛山限定咖啡、牛角奶油面包", "price": "咖啡 6,000 上下", "hours": "10:00–17:30", "addr": "서울 강남구 언주로164길 14-1 1층", "links": [["DiningCode", "https://www.diningcode.com/profile.php?rid=5fHRDtqNRWSy"], ["官方门店页", "https://cmlandco.kr/Location/"]]}, {"id": "orig_vetiver", "cn": "Vetiver 咖啡", "ko": "베티버", "cat": "咖啡", "area": "圣水", "zone": "seongsu", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "mid", "book": "建议 10:00 开门即到，13 点后排 30 分钟", "why": "白＋原木＋不锈钢，干净精致那一型。但它是圣水可颂松饼榜上店，下午 1 点后排队 30 分钟级，建议 10:00 开门就去。", "rates": ["DiningCode 4.4 · 13 条"], "dish": "黑芝麻可颂松饼 14,000、冰淇淋华夫 12,000、黑芝麻奶油拿铁 7,000", "price": "人均 1.2–2 万", "hours": "10:00–21:00（周五六至 22:00）", "addr": "서울 성동구 성덕정11길 18 1층", "links": [["DiningCode", "https://www.diningcode.com/profile.php?rid=f8KRI3nyBldk"]]}, {"id": "orig_anthracite", "cn": "Anthracite 咖啡（汉南店已停业）", "ko": "앤트러사이트", "cat": "咖啡", "area": "汉南店已停业", "zone": "none", "slots": [], "closed": [0, 1, 2, 3, 4, 5, 6], "heavy": false, "verdict": "no", "closedForever": true, "book": "", "why": "汉南店 2025-08-28 已停业，圣水也没有店；现存延禧/西桥/合井全不在你的活动圈，直接从清单划掉。", "rates": [], "dish": "", "price": "", "hours": "汉南店已停业", "addr": "（한남점 종료）", "links": [["官方门店页", "https://anthracitecoffee.com/visit"]]}, {"id": "orig_hongbaksa", "cn": "洪博士韩牛（江南店）", "ko": "홍박사생고기 강남점", "cat": "韩牛", "area": "论岘 · 鹤洞", "zone": "nonhyeon", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "mid", "book": "建议 Catchtable 订包间 · 避晚高峰", "why": "包间＋铜器＋柔和灯光有格调，24 小时、免费代客泊车。但 2026-11 成始璄美食节目刚播，晚高峰容易满；选平日或提前订包间。", "rates": ["DiningCode 4.7（仅 3 条）"], "dish": "1++ 鲜韩牛、整条隔膜肉、生牛肉刺身、韩牛雪浓汤 14,000", "price": "雪花里脊 48,000/100g · 人均约 15 万", "hours": "24 小时 · 免费泊车 · 开瓶费 2 万", "addr": "서울 강남구 도산대로 176 1층", "links": [["DiningCode", "https://www.diningcode.com/profile.php?rid=oGjo2ldwp7RF"], ["Catchtable", "https://app.catchtable.co.kr/ct/shop/hong_meat"]]}, {"id": "orig_tak", "cn": "Tak 私房烧鸟", "ko": "탉 TAK", "cat": "烧鸟", "area": "狎鸥亭罗德奥", "zone": "apgujeong", "slots": ["dinner"], "closed": [0], "heavy": true, "verdict": "go", "book": "每天只接 2 桌 · 必须立刻 Catchtable 抢", "why": "私密、安静、一天只接两桌（厅 1 桌、房 1 桌），根本不用排队——但 2026-10 起转私宴制，套餐 15 万/人，要立刻上 Catchtable 抢位。", "rates": ["私宴预约制"], "dish": "柴火烤全鸡「东洋鸡」、鸡肝酱最中、炭火串烧、辣鸡汤", "price": "套餐 150,000/人", "hours": "18:00–23:00 · 周日休", "addr": "서울 강남구 언주로168길 24 1층 102호", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/TAK_SEOUL"]]}, {"id": "orig_boseung", "cn": "宝承会馆 汤饭（Boseung Hall）", "ko": "보승회관 압구정로데오역점", "cat": "汤饭", "area": "狎鸥亭罗德奥", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "no", "book": "24 小时 · 深夜备用", "why": "不是专门土豆汤店，是 1987 年起的汤饭连锁，翻台快不用等、24 小时，但谈不上格调——留作深夜想喝热汤的备用就行。", "rates": ["DiningCode 4.5（3 条）"], "dish": "脊骨土豆汤 32,000（2–3 人）、猪颈肉汤饭 13,000", "price": "人均 1.1–1.3 万", "hours": "24 小时", "addr": "서울 강남구 언주로172길 53 1층", "links": [["DiningCode", "https://www.diningcode.com/profile.php?rid=EGD1zS6FyEr1"]]}, {"id": "orig_myeonseoul", "cn": "Myeonseoul 首尔面", "ko": "면서울", "cat": "面", "area": "狎鸥亭罗德奥", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [0], "heavy": false, "verdict": "mid", "book": "Catchtable 预约 · 午休 15:00–17:00", "why": "2026 米其林必比登，店内干净安静；《黑白厨师》金度润带火后饭点要等 10 分–1 小时，提前 Catchtable 预约或错峰去。", "rates": ["DiningCode 4.2 · 21 条", "2026 米其林必比登"], "dish": "骨董拌面 17,000、安城制面 16,000、生紫苏油面 14,000", "price": "人均 1.5–2 万", "hours": "周一至六 11:00–22:00（午休 15–17）· 周日休", "addr": "서울 강남구 선릉로 805 1층", "links": [["米其林官网", "https://guide.michelin.com/us/en/seoul-capital-area/kr-seoul/restaurant/myeon-seoul"]]}, {"id": "orig_apgu_meat", "cn": "狎鸥亭肉店总店", "ko": "압구정육식당", "cat": "韩牛", "area": "狎鸥亭", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "可电话预约 · 免开瓶费", "why": "开在小区商场地下，街坊老客为主，安静、几乎不排队、可电话订位且免开瓶费。肉极好，不过装修偏朴素社区肉店风。", "rates": ["社区老店口碑"], "dish": "1++ 韩牛特殊部位拼盘 500g 190,000、半头牛拼盘 400g 126,000", "price": "人均 5–10 万", "hours": "11:00–23:00", "addr": "서울 강남구 압구정로29길 69 지하 1층", "links": [["韩国食记", "https://blog.naver.com/2jlog/223304303949"]]}, {"id": "orig_touratour", "cn": "Tour à tour 法式早午餐", "ko": "투아투아", "cat": "早午餐", "area": "狎鸥亭罗德奥", "zone": "apgujeong", "slots": ["morning", "lunch"], "closed": [], "heavy": false, "verdict": "no", "book": "18:00 关门 · 周末排队", "why": "南法乡村风、天然酵母酸面包，但 IG 17 万粉，正是「流行打卡店」本人；周末必排队。", "rates": ["DiningCode 77 分", "Tabling 3.2 · 23 条"], "dish": "法式洋葱汤 18,000、三重芝士三明治 16,500、酸面包", "price": "人均 1.5–2.5 万", "hours": "09:00–18:00（周五至日至 19:00）", "addr": "서울 강남구 압구정로48길 34 1층", "links": [["DiningCode", "https://www.diningcode.com/profile.php?rid=AN3OfjYUbvS5"]]}, {"id": "orig_byeongangsoe", "cn": "卞康钊 辣炒年糕", "ko": "압구정변강쇠떡볶이", "cat": "辣炒年糕", "area": "论岘 · 江南区厅", "zone": "nonhyeon", "slots": ["lunch", "afternoon"], "closed": [0], "heavy": false, "verdict": "no", "book": "午休 13:30–14:10 · 不卖酒", "why": "老牌街边小吃店，空间窄、不卖酒、晚上满座要排 30 分钟——要「格调」可以跳过，单纯嘴馋米年糕再去。", "rates": ["DiningCode 4.5 · 18 条"], "dish": "长条米年糕、年糕炸物米肠拼盘 9,000", "price": "人均 0.5–1 万", "hours": "周一至六 11:30–23:30 · 周日休", "addr": "서울 강남구 도산대로46길 21 한진로즈힐 상가 117호", "links": [["DiningCode", "https://www.diningcode.com/profile.php?rid=iRC6XTNh9tDu"]]}, {"id": "orig_ggupdang", "cn": "Ggupdang 烤猪肉（新沙总店）", "ko": "꿉당 신사본점", "cat": "烤猪肉", "area": "新沙站 5 号出口", "zone": "apgujeong", "slots": ["dinner"], "closed": [], "heavy": true, "verdict": "no", "book": "只能现场排 · 周末 1 小时起", "why": "米其林必比登＋蓝丝带，肉确实好；但只能现场排队，周末一小时起，年轻人＋外国游客扎堆，正是你想避开的那种。", "rates": ["Catchtable 4.5 · 1,814 条", "米其林必比登 · 蓝丝带"], "dish": "15 日熟成猪颈肉 18,000–19,000、招牌烤肉、松露炸酱面", "price": "人均 4–5 万", "hours": "15:00–22:50（周末 12:00 开）· 2 人起", "addr": "서울 서초구 강남대로 615 1층", "links": [["米其林官网", "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/ggupdang"]]}, {"id": "orig_jikhwa", "cn": "直火匠人 烤猪肉（新沙店）", "ko": "직화장인 신사점", "cat": "烤猪肉", "area": "新沙", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "可 Catchtable 预约 · 午休 14:30–16:30", "why": "你名单里最合拍的一家：可直接 Catchtable 预约、灯光柔和座位宽敞、店员全程代烤，性价比和环境都在线。", "rates": ["Catchtable 4.7 · 87 条"], "dish": "稻壳烟熏猪金枪鱼肉、花刀梅花肉 17,000、带皮五花 17,000、匠人拼盘 72,000", "price": "人均 2–4 万", "hours": "平日 11:30–22:00（午休 14:30–16:30）· 周末 12:00–22:00", "addr": "서울 강남구 도산대로1길 62 1층 102호", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/jikamastersinsa"]]}, {"id": "orig_obongjip", "cn": "五峰家 辣炒章鱼包肉（原写五福家）", "ko": "오봉집 성수점", "cat": "韩式", "area": "圣水 · 纛岛", "zone": "seongsu", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "no", "book": "午休 15:00–17:00", "why": "不是面馆，是 38 年连锁，主打直火辣炒章鱼＋白切包肉＋荞麦冷面。分量大、偏公司聚餐氛围，离「安静有格调」比较远。", "rates": ["Naver 4.87 · 2,207 条"], "dish": "辣炒章鱼包肉双人/三人套餐 59,000", "price": "人均 2–3 万", "hours": "11:00–22:00（周末 12:00 开）", "addr": "서울 성동구 상원4길 11 1층", "links": [["官网", "https://www.obongzip.com/"]]}, {"id": "orig_samwon", "cn": "三元花园 韩牛（总店）", "ko": "삼원가든 본점", "cat": "韩牛", "area": "狎鸥亭", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "必须提前 Catchtable / 电话预约 · 午休 14:30–17:30", "why": "你名单里资历最硬的一家：2026 米其林入选＋蓝丝带 3 个。庭园＋韩屋门楼，客群主要是家庭和商务宴请。一定提前订位。", "rates": ["Naver 4.18 · 3,954 条", "2026 米其林入选", "蓝丝带 3 个"], "dish": "三元传统调味排骨 65,000、韩牛生烤肉 58,000、平日午市韩牛定食 55,000", "price": "人均 10–30 万 · 包间费 3 万", "hours": "11:30–21:30（午休 14:30–17:30）", "addr": "서울 강남구 언주로 835", "links": [["米其林官网", "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/samwon-garden"], ["Catchtable", "https://app.catchtable.co.kr/ct/shop/samwongarden"]]}, {"id": "orig_sinsoldon", "cn": "新设洞松树庭院烤肉", "ko": "신솔돈 sinsoldon", "cat": "烤猪肉", "area": "东大门区 · 新设洞", "zone": "sinseol", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "no", "book": "可电话预约（在新设洞不在东大门站）", "why": "黑木＋松树中庭颜值高、味道也稳，但 2024 年靠网红爆火后，韩博评价「外国游客比韩国人还多」，偏年轻打卡客。", "rates": ["AutoReserve 4.4 · 82 条"], "dish": "带骨五花肉 18,000、猪颈肉 20,000、松香嗨棒 9,000", "price": "人均 5–10 万", "hours": "11:00–22:30", "addr": "서울 동대문구 하정로5길 1 1층", "links": [["Instagram", "https://www.instagram.com/sinsoldon_kr/"]]}, {"id": "orig_namsan", "cn": "南山烤肥肠", "ko": "남산막창", "cat": "烤猪肉", "area": "梨泰院 · 普光洞", "zone": "hannam", "slots": ["dinner"], "closed": [], "heavy": true, "verdict": "mid", "book": "4 人起 IG DM 预约＋1 万/人押金 · 仅 6 桌", "why": "味道是第一梯队（整条护心肉＋18 种小菜）。但只有 6 张桌，4 人起才收预约且要押金，氛围偏接地气小馆；凑够 4 人再订。", "rates": ["DiningCode 4.3 · 5 条", "Naver 753 条评"], "dish": "整条护心肉 20,000、大邱鲜肥肠 18,000、猪背颈肉 23,000", "price": "人均 3–5 万", "hours": "15:00–01:00（L.O. 00:00）", "addr": "서울 용산구 장문로 81 1층", "links": [["Instagram", "https://www.instagram.com/namsan_2918/"]]}], "adds": [{"id": "add_mstable", "cn": "Coffee M Stable 手冲咖啡", "ko": "커피엠스테이블 청담본점", "cat": "咖啡", "area": "清潭", "zone": "cheongdam", "slots": ["morning", "afternoon"], "closed": [0], "heavy": false, "verdict": "go", "book": "平日 08:30 开 · 周日休", "why": "藏在清潭巷子里的手冲烘焙馆，灯光偏暗、安静、很适合坐下来聊天；手冲选豆是强项，平日 08:30 就开门。", "rates": ["韩博口碑：安静好聊"], "dish": "精品手冲 8,000–12,000", "price": "人均 1–1.5 万", "hours": "周一至五 08:30–19:00 · 周六 10:00–19:00 · 周日休", "addr": "서울 강남구 도산대로94길 20", "links": [["韩国食记", "https://blog.naver.com/PostView.naver?blogId=ellyfly&logNo=224457967287"], ["官网", "https://coffeemstable.co.kr/"]]}, {"id": "add_lowide", "cn": "LOWIDE 早午餐烘焙咖啡", "ko": "로와이드 LOWIDE 압구정", "cat": "咖啡", "area": "狎鸥亭站 5 号出口", "zone": "apgujeong", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "go", "book": "08:00 开门 · 早午餐到 14:00", "why": "08:00 开门的大空间烘焙咖啡馆，座位多不用抢，早上喝杯咖啡顺便吃早午餐非常舒服。", "rates": [], "dish": "现烤面包 · 早午餐", "price": "人均 1.5–2.5 万", "hours": "每日 08:00–20:00", "addr": "서울 강남구 압구정로 146 1,2층", "links": [["官网", "https://lowide.co.kr/lowide"]]}, {"id": "add_blackpotion", "cn": "Black Potion 黑药水咖啡", "ko": "블랙포션 Black Potion", "cat": "咖啡", "area": "新沙洞小巷", "zone": "apgujeong", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "go", "book": "平日 08:00 开", "why": "小而安静的本地社区咖啡馆，08:00 开门，上班族节奏，没有网红打卡队形。", "rates": [], "dish": "美式 / 拿铁 4,500–6,000", "price": "人均 0.7–1 万", "hours": "平日 08:00–20:00 · 周六至 19:00 · 周日 12:00–18:00", "addr": "서울 강남구 압구정로28길 48", "links": [["韩国食记", "https://m.blog.naver.com/smjuly/223609736706"]]}, {"id": "add_hannam_atelier", "cn": "汉南工作室咖啡", "ko": "한남작업실", "cat": "咖啡", "area": "汉南 · 汉江镇站", "zone": "hannam", "slots": ["afternoon"], "closed": [], "heavy": false, "verdict": "go", "book": "11:00 开门", "why": "独栋＋露台，是摄影师与漆艺家的「工作室＋咖啡馆」，安静有艺术感，正好替代已停业的 Anthracite 汉南店。", "rates": ["DiningCode 75 分"], "dish": "韩式精致甜品 · 咖啡", "price": "人均 1.2–2 万", "hours": "每日 11:00–22:00（L.O. 21:30）", "addr": "서울 용산구 이태원로55나길 7 1층", "links": [["韩国食记", "https://m.blog.naver.com/eatslove/223084599410"]]}, {"id": "add_woolf", "cn": "Woolf 文学俱乐部咖啡", "ko": "울프소셜클럽 Woolf Social Club", "cat": "咖啡", "area": "汉南大路", "zone": "hannam", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "go", "book": "周一至五 08:00 开 · 周末 12:00 开", "why": "英式书房氛围的咖啡＋手工派，平日早上 08:00 就开门，是汉南少见能安静坐一上午的地方。", "rates": [], "dish": "咖啡/红茶 4,000–7,000 · 手工派", "price": "人均 0.7–1 万", "hours": "周一至五 08:00–20:00 · 周末 12:00 起", "addr": "서울 용산구 한남대로 158", "links": [["官方 IG", "https://www.instagram.com/woolfsocialclub/"]]}, {"id": "add_lowkey", "cn": "Lowkey 老牌烘焙咖啡（圣水）", "ko": "로우키 성수 Lowkey", "cat": "咖啡", "area": "圣水站 4 号出口", "zone": "seongsu", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "go", "book": "10:00 开门", "why": "2018 年起的圣水老牌烘焙馆，咖啡本身很扎实，比周边网红大店安静得多。", "rates": ["DiningCode 4.6"], "dish": "招牌拿铁 6,500 · 精品手冲", "price": "人均 0.8–1.2 万", "hours": "每日 10:00–20:00（L.O. 19:40）", "addr": "서울 성동구 연무장3길 6 1층·B1", "links": [["官网", "https://lowkeycoffee.com/store"]]}, {"id": "add_stetch", "cn": "Stetch 缝纫机主题咖啡", "ko": "스테치 Stetch", "cat": "咖啡", "area": "圣水站 3 号出口", "zone": "seongsu", "slots": ["afternoon"], "closed": [], "heavy": false, "verdict": "go", "book": "11:00 开 · 座位少而安静", "why": "独立裁缝铺主题小咖啡馆，两层座位不多，安安静静喝一杯，不是拍照打卡型大店。", "rates": [], "dish": "美式 4,500 · 拿铁 5,000", "price": "人均 0.7–1 万", "hours": "平日 11:00–22:00 · 周末 11:00–21:00", "addr": "서울 성동구 연무장9길 6 2층", "links": [["韩国食记", "https://blog.naver.com/almiwow/223469043403"]]}, {"id": "add_camel_seongsu", "cn": "Camel 骆驼咖啡（圣水本店）", "ko": "카멜커피 성수 본점", "cat": "咖啡", "area": "圣水 · 圣德亭", "zone": "seongsu", "slots": ["morning", "afternoon"], "closed": [], "heavy": false, "verdict": "go", "book": "18:00 打烊 · 与 Vetiver 同街区", "why": "就在 Vetiver 同一条街区，有限定圣水咖啡和红豆黄油面包，适合顺路散步一起打卡。", "rates": [], "dish": "圣水限定咖啡 5,500–7,000", "price": "人均 0.7–1.2 万", "hours": "每日 10:00–18:00（L.O. 17:30）", "addr": "서울 성동구 성덕정19길 6 1층", "links": [["官方门店页", "https://cmlandco.kr/Location/"]]}, {"id": "add_woosalon", "cn": "牛 Salon 私房熟成韩牛", "ko": "우살롱", "cat": "韩牛", "area": "狎鸥亭", "zone": "apgujeong", "slots": ["dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "必须 Catchtable 预约 · 全包间 · 免开瓶费", "why": "全席私密包间，1++ 熟成韩牛，专人代烤且免开瓶费——想要格调高又不被打扰，这家非常稳。", "rates": ["DiningCode 口味 5.0"], "dish": "招牌韩牛拼盘 330,000", "price": "人均 17.5 万起", "hours": "全预约制", "addr": "서울 강남구 압구정로32길 24 지하 1층", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/woosalon"]]}, {"id": "add_surin", "cn": "秀林 韩牛 Omakase", "ko": "수린", "cat": "韩牛", "area": "狎鸥亭", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [0], "heavy": true, "verdict": "go", "book": "Catchtable 预约 · 周日休", "why": "韩牛板前＋包间 Omakase，环境雅致，午市 9.9 万性价比很高，周日公休。", "rates": ["全预约制"], "dish": "韩牛 Omakase 套餐", "price": "午市 99,000 · 晚市 180,000", "hours": "周日休", "addr": "서울 강남구 언주로164길 23 3층", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/surin"]]}, {"id": "add_eunwoo", "cn": "恩宇 熟成韩牛（论岘店）", "ko": "은우 논현점", "cat": "韩牛", "area": "论岘", "zone": "nonhyeon", "slots": ["dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "Catchtable 预约 · 离酒店近", "why": "现代韩牛餐酒馆，3 周冷藏熟成、全程代烤，有包间和露台，离江南安纳帝酒店很近。", "rates": ["Catchtable 4.7 · 142 条"], "dish": "熟成韩牛烤肉", "price": "人均 8 万起", "hours": "晚市为主（出发前确认）", "addr": "서울 강남구 봉은사로29길 12 2층", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/eunwoo"]]}, {"id": "add_hanwoori", "cn": "韩友里 韩牛老店（总店）", "ko": "한우리 본점", "cat": "韩牛", "area": "论岘 · 岛山十字路口", "zone": "nonhyeon", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "可 Naver 预约 · 平日午休 14:30–17:30", "why": "1981 年起的老牌韩牛馆，蓝丝带认证；有包间、带长辈和商务客为主，比三元花园轻一档且观光客少。", "rates": ["Naver 1,498 条评", "蓝丝带 1 个"], "dish": "韩牛菌菇火锅面 37,000、韩牛薄切包蔬菜 56,000", "price": "人均 6–10 万", "hours": "11:30–22:00（平日午休 14:30–17:30）", "addr": "서울 강남구 도산대로 304", "links": [["DiningCode", "https://www.diningcode.com/profile.php?rid=ajgZg0y2C4HS"]]}, {"id": "add_byeokje", "cn": "碧帝烤肉（清潭总店）", "ko": "벽제갈비 더청담", "cat": "韩牛", "area": "清潭", "zone": "cheongdam", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "必须 Catchtable 预约 · 全包间 · 午休 15–17:30", "why": "蓝丝带 3 个、全席包间，首尔顶级韩牛代表之一——预算放开时最稳的顶级选择。", "rates": ["Catchtable 4.6 · 1,253 条", "蓝丝带 3 个"], "dish": "雪花韩牛生排骨 160,000、午市套餐 120,000", "price": "人均 15 万起", "hours": "11:30–22:00（午休 15:00–17:30）", "addr": "서울 강남구 도산대로81길 25 1층", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/byeokjecd"]]}, {"id": "add_sumi", "cn": "炭烧鸟 Sumi", "ko": "야키토리 스미", "cat": "烧鸟", "area": "狎鸥亭罗德奥", "zone": "apgujeong", "slots": ["dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "Catchtable 预约 · 18:00 起", "why": "光州土鸡套餐 7 万/人（一品料理 4 道＋串烧 8 串＋蔬菜＋主食＋甜点），预约制不排队，比 Tak 好订。", "rates": ["预约制"], "dish": "土鸡烧鸟套餐", "price": "70,000/人", "hours": "每日 18:00–24:00", "addr": "서울 강남구 압구정로46길 26 2층", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/yakitori_sumi"]]}, {"id": "add_koshun", "cn": "炭烧鸟 Koshun", "ko": "야키토리 코슌", "cat": "烧鸟", "area": "狎鸥亭", "zone": "apgujeong", "slots": ["dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "Catchtable 预约 · 18:00 起", "why": "鸡肉 Omakase 6.8 万（也有 3.8 万半套），清酒单选品不错，氛围克制安静。", "rates": ["Catchtable 4.5 · 186 条"], "dish": "鸡肉 Omakase 套餐", "price": "68,000 / 38,000", "hours": "18:00–24:00", "addr": "서울 강남구 언주로153길 14 2층", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/ko_shun"]]}, {"id": "add_shinmi", "cn": "新味食堂 脊骨汤", "ko": "신미식당", "cat": "汤饭", "area": "狎鸥亭", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [6], "heavy": false, "verdict": "mid", "book": "周六休 · 午休 15–17 · 午市较稳", "why": "狎鸥亭 20 多年老店，脊骨土豆汤＋锅盖五花肉；成始璄推荐后偏热门，建议周中吃午市。", "rates": ["韩国老店"], "dish": "脊骨土豆汤 · 锅盖烤五花肉", "price": "人均 1.5–3 万", "hours": "11:00–22:00（午休 15–17）· 周六休", "addr": "서울 강남구 압구정로 214", "links": [["DiningCode", "https://www.diningcode.com/profile.php?rid=a9vPqpHf2l07"]]}, {"id": "add_samsam", "cn": "三三脊骨汤（狎鸥亭店）", "ko": "삼삼뼈국 압구정점", "cat": "汤饭", "area": "狎鸥亭", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "go", "book": "无需预约 · 午市暖胃舒服", "why": "干净现代风格的清汤脊骨锅，配水芹菜和干白菜，冬天中午喝一碗热汤很舒服。", "rates": [], "dish": "清汤脊骨锅 11,500 · 香辣脊骨锅 12,000", "price": "人均 1.2–1.5 万", "hours": "11:00–22:00", "addr": "서울 강남구 논현로167길 11 1층 102호", "links": [["DiningCode", "https://www.diningcode.com/profile.php?rid=cu9UNPVsa6Zr"]]}, {"id": "add_garam", "cn": "嘉蓝面馆", "ko": "가람국시", "cat": "面", "area": "清潭", "zone": "cheongdam", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "go", "book": "可 Catchtable 预约", "why": "连续 13 年蓝丝带，一碗鳀鱼刀切面 1.2 万，简单清淡但口碑极硬。", "rates": ["蓝丝带连续 13 年"], "dish": "鳀鱼刀切面 12,000 · 牛肉刀切面 13,000", "price": "人均 1.2–1.5 万", "hours": "11:00–21:30", "addr": "서울 강남구 선릉로152길 15 1층", "links": [["蓝丝带官网", "https://www.bluer.co.kr/restaurants/3889"]]}, {"id": "add_hansung", "cn": "汉城刀切面（论岘总店）", "ko": "한성칼국수 논현본점", "cat": "面", "area": "论岘", "zone": "nonhyeon", "slots": ["lunch", "dinner"], "closed": [6], "heavy": false, "verdict": "go", "book": "周六休 · 离酒店近", "why": "1983 年起的老派本地面馆，刀切面配白切肉和拼盘煎饼，几乎没有观光客。", "rates": ["DiningCode 口味 4.6"], "dish": "招牌刀切面 12,000 · 白切肉 · 煎饼拼盘", "price": "人均 1.2–2 万", "hours": "11:30–21:50 · 周六休", "addr": "서울 강남구 언주로148길 14 2층", "links": [["DiningCode", "https://www.diningcode.com/profile.php?rid=84i7shf6Mw6S"]]}, {"id": "add_daeyeop", "cn": "大叶 平壤冷面（圣水）", "ko": "대엽 성수", "cat": "面", "area": "圣水 · 首尔林站", "zone": "seongsu", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "mid", "book": "建议提前 3–4 天 Catchtable 订早场", "why": "平壤冷面＋北韩风味菜，2026 蓝丝带收录；空间设计感强，订早场能避开年轻客高峰。", "rates": ["2026 蓝丝带收录"], "dish": "平壤冷面 13,000 · 御腹铜锅 59,000", "price": "人均 1.3–3 万", "hours": "11:30–22:00（午休 15–17:30）", "addr": "서울 성동구 왕십리로2길 36 1층 3호", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/daeyeop"]]}, {"id": "add_mossgarden", "cn": "Moss Garden 庭院早午餐", "ko": "모스가든", "cat": "早午餐", "area": "论岘", "zone": "nonhyeon", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "go", "book": "Catchtable 预约 · 有独立房", "why": "小庭院＋露台的欧式早午餐，带独立包房，安静不吵，离酒店也很近。", "rates": ["Catchtable 701 条评"], "dish": "欧式早午餐 · 意面沙拉", "price": "人均 2–3 万", "hours": "周一至六 11:30–22:00 · 周日 11:00–20:00", "addr": "서울 강남구 논현로139길 12", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/mossgarden"]]}, {"id": "add_kuiper", "cn": "Kuiper 露台早午餐（清潭）", "ko": "카이퍼 청담", "cat": "早午餐", "area": "清潭 · 岛山公园", "zone": "cheongdam", "slots": ["lunch", "dinner"], "closed": [2], "heavy": false, "verdict": "go", "book": "周二休（12/22 休）· Catchtable 预约", "why": "清潭露台早午餐＋红酒，有包间，环境精致；注意周二（12/22）公休。", "rates": [], "dish": "精致早午餐 & 葡萄酒", "price": "人均 2–3 万", "hours": "11:00–23:00（午休 15–17）· 周二休", "addr": "서울 강남구 도산대로50길 17", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/kuiperfnb"]]}, {"id": "add_seogangsoe", "cn": "西康钊 辣炒年糕（总店）", "ko": "서강쇠떡볶이 압구정로데오본점", "cat": "辣炒年糕", "area": "狎鸥亭罗德奥", "zone": "apgujeong", "slots": ["lunch", "afternoon"], "closed": [], "heavy": false, "verdict": "mid", "book": "随到随吃", "why": "40 年从摊子起家的「首尔三大年糕」之一，比卞康钊干净且排队少，适合逛街解馋。", "rates": [], "dish": "长条米年糕拼盘 6,000", "price": "人均 0.5–1 万", "hours": "11:00–22:00", "addr": "서울 강남구 압구정로50길 22", "links": [["DiningCode", "https://www.diningcode.com/profile.php?rid=ofO7b387j7dB"]]}, {"id": "add_mapo", "cn": "元祖麻浦盐烤肉（江南店）", "ko": "원조마포소금구이 강남점", "cat": "烤猪肉", "area": "狎鸥亭", "zone": "apgujeong", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "go", "book": "Catchtable 预约 · 午休 16–17", "why": "30 年老字号盐烤猪肉，艺人常客，可自带酒（开瓶费 2 万），比 Ggupdang 好订也更沉稳。", "rates": [], "dish": "招牌盐烤肉 · 秘制特殊部位", "price": "人均 3–5 万", "hours": "12:00–22:00（午休 16–17）", "addr": "서울 강남구 압구정로 110 화인빌딩", "links": [["Catchtable", "https://app.catchtable.co.kr/ct/shop/wonjomapo_gangnam"]]}, {"id": "add_hyundai", "cn": "现代肉店食堂", "ko": "현대정육식당", "cat": "烤猪肉", "area": "清潭", "zone": "cheongdam", "slots": ["lunch", "dinner"], "closed": [], "heavy": true, "verdict": "mid", "book": "开到凌晨 5 点", "why": "清潭老店，五花肉配泡菜锅，人均 1.2 万起，开到凌晨 5 点；装修朴素，胜在地道。", "rates": ["DiningCode 口味 4.4"], "dish": "五花肉 · 泡菜汤 · 辣炒猪肉", "price": "人均 1.2 万起", "hours": "11:00–次日 05:00", "addr": "서울 강남구 선릉로146길 5", "links": [["DiningCode", "https://www.diningcode.com/profile.php?rid=qFdBCFkViNZZ"]]}, {"id": "add_modam", "cn": "莫潭 现代韩定食（蒙德里安酒店）", "ko": "모담 이태원점", "cat": "韩式", "area": "梨泰院 · 蒙德里安酒店 1F", "zone": "hannam", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "go", "book": "Naver 预约 · 午休 15–17", "why": "五星酒店里的现代韩定食：独立包间、桌距宽、极安静，家宴商务为主——要「格调＋安静」最稳的一家。", "rates": ["DiningCode 口味 5.0", "Naver 418 条评"], "dish": "莫潭招牌定食 79,000 · 1++ 韩牛西冷定食 69,000", "price": "定食 2.9–10.9 万", "hours": "每日 11:00–21:00（午休 15–17）", "addr": "서울 용산구 장문로 23 몬드리안 호텔 1층", "links": [["DiningCode", "https://www.diningcode.com/profile.php?rid=0HUnt8cSb5aY"]]}, {"id": "add_seongsu_onsil", "cn": "圣水温室 创意韩餐", "ko": "성수온실", "cat": "韩式", "area": "圣水", "zone": "seongsu", "slots": ["lunch", "dinner"], "closed": [], "heavy": false, "verdict": "go", "book": "建议提前确认座位", "why": "创意融合韩餐，蓝丝带收录，Naver 4.9 高分（7,197 条评价），圣水区环境舒服的正餐好选择。", "rates": ["Naver 4.9 · 7,197 条"], "dish": "现代创意韩餐", "price": "人均 2–4 万", "hours": "11:30–21:00", "addr": "서울 성동구 성수동", "links": []}], "fix": [["Woodyzip 和 우디집", "是同一家（Woodyzip 木屋咖啡），你名单里重复了；去狎鸥亭岛山公园店（圣水旧地址已迁/停业）。"], ["Camel 骆驼咖啡", "岛山 1 号店已于 2026-11-08 停业，导航请选岛山 2 号店（언주로164길 14-1）；圣水本店在 Vetiver 同街区。"], ["Anthracite 咖啡", "汉南店 2025-08-28 停业，圣水也没店；现存分店都不在活动圈，已划掉。"], ["五福家（面）", "实为五峰家（오봉집）连锁，卖辣炒章鱼＋白切包肉，不是面馆。"], ["新设洞烤肉 / 宝承会馆", "신솔돈 在新设洞（不在东大门站）；Boseung Hall 是宝承会馆汤饭连锁。"]]};
+const STORE_KEY = 'seoul-food-planner-202612-v3';
 
 const ZONES = [
-  {id:'apgujeong', label:'狎鸥亭·新沙', kw:['狎鸥亭','新沙','林荫道','岛山','罗德奥','압구정','신사','도산','가로수길']},
+  {id:'any',       label:'还没定 / 随缘', kw:[]},
+  {id:'apgujeong', label:'狎鸥亭 · 新沙', kw:['狎鸥亭','新沙','林荫道','岛山','罗德奥','압구정','신사','도산','가로수길']},
   {id:'cheongdam', label:'清潭', kw:['清潭','청담','갤러리아','galleria']},
-  {id:'nonhyeon',  label:'论岘·酒店/医院', kw:['论岘','酒店','安纳帝','ananti','医院','医美','皮肤科','鹤洞','논현','강남']},
+  {id:'nonhyeon',  label:'论岘 · 酒店/医院', kw:['论岘','酒店','安纳帝','ananti','医院','医美','皮肤科','鹤洞','논현','강남']},
   {id:'seongsu',   label:'圣水', kw:['圣水','首尔林','성수','서울숲','뚝섬']},
-  {id:'hannam',    label:'汉南·梨泰院', kw:['汉南','梨泰院','龙山','한남','이태원','한강진','蒙德里安']},
-  {id:'sinseol',   label:'东大门·新设洞', kw:['东大门','新设洞','동대문','신설동']},
-  {id:'any',       label:'待定/随缘', kw:[]}
+  {id:'hannam',    label:'汉南 · 梨泰院', kw:['汉南','梨泰院','龙山','한남','이태원','한강진','蒙德里安']},
+  {id:'sinseol',   label:'东大门 · 新设洞', kw:['东大门','新设洞','동대문','신설동']},
 ];
 const ZONE_MAP = Object.fromEntries(ZONES.map(z=>[z.id, z.label]));
 
-// 区域距离分（0=同区，1=江南邻区顺路，4=跨江，7=较远）
 const DIST = {
   apgujeong: {apgujeong:0, cheongdam:1, nonhyeon:1, seongsu:4, hannam:3, sinseol:6},
   cheongdam: {apgujeong:1, cheongdam:0, nonhyeon:1, seongsu:3, hannam:4, sinseol:6},
@@ -411,52 +441,55 @@ function zoneDist(a, b){
   return (DIST[a] && DIST[a][b] != null) ? DIST[a][b] : 4;
 }
 function proxBadge(restZone, targetZone){
-  if(!targetZone || targetZone==='any') return {cls:'near', txt:`在${ZONE_MAP[restZone]||'首尔'}`};
+  if(!targetZone || targetZone==='any') return {cls:'near', txt: ZONE_MAP[restZone]||'首尔'};
   const d = zoneDist(restZone, targetZone);
-  if(d===0) return {cls:'near', txt:`同区 · 就在${ZONE_MAP[restZone]}`};
-  if(d<=1)  return {cls:'near', txt:`很顺路 · 车程约 5–10 分钟`};
-  if(d<=4)  return {cls:'mid',  txt:`跨区 · 打车约 15–20 分钟`};
-  return {cls:'far', txt:`稍远 · 打车约 25–30 分钟`};
+  if(d===0) return {cls:'near', txt:`同区 · ${ZONE_MAP[restZone]}`};
+  if(d<=1)  return {cls:'near', txt:`顺路 · 车程 5–10 分`};
+  if(d<=4)  return {cls:'mid',  txt:`跨区 · 打车 15–20 分`};
+  return {cls:'far', txt:`稍远 · 打车 25–30 分`};
 }
 
 const SLOT_META = {
-  morning:   {label:'☕ 早咖啡 / 上午茶', ref:'am'},
-  lunch:     {label:'🍜 午餐',           ref:'am'},
-  afternoon: {label:'🍰 下午茶 / 咖啡',   ref:'pm'},
-  dinner:    {label:'🥩 晚餐',           ref:'pm'},
+  morning:   {label:'☕ 早咖啡', short:'早咖啡', ref:'am'},
+  lunch:     {label:'🍜 午餐',   short:'午餐',   ref:'am'},
+  afternoon: {label:'🍰 下午茶', short:'下午茶', ref:'pm'},
+  dinner:    {label:'🥩 晚餐',   short:'晚餐',   ref:'pm'},
 };
 const SLOT_KEYS = ['morning','lunch','afternoon','dinner'];
 const WEEK_CN = ['周日','周一','周二','周三','周四','周五','周六'];
 
 function defaultDays(){
   return [
-    {id:'d1', date:'2026-12-21', label:'12/21', weekday:1, note:'15:00 入住江南安纳帝',
-     amZone:'any', amText:'', pmZone:'nonhyeon', pmText:'办理入住 · 酒店周边或狎鸥亭轻松逛',
+    {id:'d1', label:'12/21', weekday:1, note:'15:00 入住安纳帝',
+     amZone:'any', amText:'', amHint:'如：航班抵达 / 暂未安排',
+     pmZone:'nonhyeon', pmText:'办理入住 · 酒店周边逛逛', pmHint:'如：办入住 / 狎鸥亭逛街',
      enabled:{morning:false, lunch:false, afternoon:true, dinner:true}},
-    {id:'d2', date:'2026-12-22', label:'12/22', weekday:2, note:'完整一天',
-     amZone:'nonhyeon', amText:'医院 / 论岘周边', pmZone:'apgujeong', pmText:'狎鸥亭 · 岛山公园逛街',
+    {id:'d2', label:'12/22', weekday:2, note:'完整一天',
+     amZone:'nonhyeon', amText:'医美医院', amHint:'如：医美医院 / 论岘周边',
+     pmZone:'apgujeong', pmText:'狎鸥亭 · 岛山公园', pmHint:'如：岛山公园 / 新沙逛街',
      enabled:{morning:true, lunch:true, afternoon:true, dinner:true}},
-    {id:'d3', date:'2026-12-23', label:'12/23', weekday:3, note:'完整一天',
-     amZone:'seongsu', amText:'圣水逛街', pmZone:'seongsu', pmText:'圣水 · 傍晚回江南',
+    {id:'d3', label:'12/23', weekday:3, note:'完整一天',
+     amZone:'seongsu', amText:'圣水逛街', amHint:'如：圣水洞 / 首尔林',
+     pmZone:'apgujeong', pmText:'回江南 / 狎鸥亭', pmHint:'如：圣水 / 傍晚回江南',
      enabled:{morning:true, lunch:true, afternoon:true, dinner:true}},
-    {id:'d4', date:'2026-12-24', label:'12/24', weekday:4, note:'11:00 退房',
-     amZone:'cheongdam', amText:'退房前清潭 / 汉南喝杯咖啡', pmZone:'any', pmText:'',
+    {id:'d4', label:'12/24', weekday:4, note:'11:00 退房',
+     amZone:'cheongdam', amText:'清潭喝咖啡买伴手礼', amHint:'如：清潭 / 汉南洞',
+     pmZone:'any', pmText:'', pmHint:'如：去机场 / 暂不排餐',
      enabled:{morning:true, lunch:true, afternoon:false, dinner:false}},
   ];
 }
 
 function defaultState(){
-  // 初始把原名单里 4 家合口味放进待选，方便一打开就能试排
   const picks = {};
   ['orig_samwon','orig_jikhwa','orig_apgu_meat','orig_tak','orig_woodyzip','orig_vetiver'].forEach(id=>picks[id]='pick');
   return {
-    picks, // id -> 'pick' | 'must'
+    picks,
     custom: [],
     days: defaultDays(),
-    schedule: {}, // "d1:dinner" -> restId
-    locks: {},    // "d1:dinner" -> true
+    schedule: {},
+    locks: {},
     autoFill: true,
-    dirty: false,
+    editingItin: true, // 上来先显示干净的 21–24 号行程填写表
     seed: 1,
   };
 }
@@ -465,8 +498,7 @@ function loadState(){
   try{
     const raw = localStorage.getItem(STORE_KEY);
     if(!raw) return defaultState();
-    const s = JSON.parse(raw);
-    return Object.assign(defaultState(), s);
+    return Object.assign(defaultState(), JSON.parse(raw));
   }catch(e){ return defaultState(); }
 }
 let S = loadState();
@@ -484,7 +516,7 @@ function toast(msg){
   toastTimer = setTimeout(()=>el.classList.remove('show'), 2200);
 }
 
-// === Rendering Browse Cards ===
+// === TAB 1: Browse Cards (Chinese prominent!) ===
 const T = {go:"✓ 合口味", mid:"◐ 看时段", no:"✗ 建议跳过"};
 const ORDER = {go:0, mid:1, no:2};
 let f1 = ()=>true, f2 = ()=>true;
@@ -503,8 +535,13 @@ function cardHtml(e){
   const pickLabel = e.closedForever ? '已停业 · 不可选' : (st ? '✓ 已在待选' : '＋ 加入待选');
   const mustLabel = st==='must' ? '★ 必去' : '☆ 标为必去';
   return `<div class="${cls}" data-id="${e.id}">
-    <div class="top"><div><div class="ko">${e.ko}</div>${e.cn?`<div class="cn">${e.cn}</div>`:''}</div>
-    <span class="badge ${e.verdict}">${T[e.verdict]}</span></div>
+    <div class="top">
+      <div>
+        <div class="title-cn">${e.cn || e.ko}</div>
+        ${e.ko && e.ko!==e.cn ? `<div class="title-ko">${e.ko}</div>` : ''}
+      </div>
+      <span class="badge ${e.verdict}">${T[e.verdict]}</span>
+    </div>
     <div class="meta"><span class="pill cat">${e.cat}</span><span class="pill">${e.area}</span>${rates}</div>
     <p class="why">${e.why}</p>
     <div class="rows">${rows.join('')}</div>
@@ -520,16 +557,15 @@ function togglePick(id, mode){
   const r = restById(id);
   if(!r || r.closedForever) return;
   const cur = S.picks[id];
+  const label = r.cn || r.ko;
   if(mode==='pick'){
-    if(cur){ delete S.picks[id]; toast(`已移出待选：${r.ko}`); }
-    else { S.picks[id] = 'pick'; toast(`已加入待选：${r.ko}`); }
+    if(cur){ delete S.picks[id]; toast(`已移出待选：${label}`); }
+    else { S.picks[id] = 'pick'; toast(`已加入待选：${label}`); }
   }else if(mode==='must'){
-    if(cur==='must'){ S.picks[id] = 'pick'; toast(`已降为普通待选：${r.ko}`); }
-    else { S.picks[id] = 'must'; toast(`已标为 ★ 必去：${r.ko}`); }
+    if(cur==='must'){ S.picks[id] = 'pick'; toast(`已降为普通待选：${label}`); }
+    else { S.picks[id] = 'must'; toast(`已标为 ★ 必去：${label}`); }
   }
-  if(Object.keys(S.schedule).length) S.dirty = true;
-  save();
-  syncAll();
+  save(); syncAll();
 }
 
 function renderBrowse(){
@@ -540,19 +576,19 @@ function renderBrowse(){
   document.getElementById('s4').textContent = D.adds.length;
 }
 
-// === Rendering Shortlist ===
+// === TAB 2: Shortlist ===
 function sitemHtml(r, isMust){
-  const slotsTxt = (r.slots||[]).map(k=>SLOT_META[k].label.split(' ')[1]||k).join(' / ');
+  const slotsTxt = (r.slots||[]).map(k=>SLOT_META[k].short).join(' / ');
   return `<div class="sitem ${isMust?'must':''}">
     <div class="sitem-main">
       <div class="sitem-title">
-        <span>${isMust?'★ ':''}${r.ko}</span>
-        ${r.cn?`<span style="font-size:12.5px;font-weight:400;color:var(--ink2)">${r.cn}</span>`:''}
+        <span>${isMust?'★ ':''}${r.cn || r.ko}</span>
+        ${r.ko && r.ko!==r.cn ? `<span style="font-size:12px;font-weight:400;color:var(--ink2)">${r.ko}</span>`:''}
         <span class="pill cat">${r.cat}</span>
         <span class="pill">${ZONE_MAP[r.zone]||r.area}</span>
       </div>
       <div class="sitem-sub">
-        适合：${slotsTxt||'灵活'} · ${r.hours||'营业时间见原页'}${r.book?` · <b style="color:#8A5A00">${r.book}</b>`:''}
+        适合：${slotsTxt||'灵活'} · ${r.hours||'见原页'}${r.book?` · <b style="color:#8A5A00">${r.book}</b>`:''}
       </div>
     </div>
     <div class="sitem-ops">
@@ -568,10 +604,10 @@ function renderShortlist(){
   const picks = all.filter(r=>S.picks[r.id]==='pick');
   document.getElementById('mustList').innerHTML = musts.length
     ? musts.map(r=>sitemHtml(r,true)).join('')
-    : '<div class="empty">还没有标「必去」的店。在「1. 挑餐厅」或下面待选里点一下 <b>☆ 标为必去</b>，排程时会优先替你塞进最顺路的一天。</div>';
+    : '<div class="empty">还没有标「必去」的店。在「1. 挑餐厅」或下面待选里点 <b>☆ 标为必去</b>，排程时会优先替你放进最顺路的一天。</div>';
   document.getElementById('pickList').innerHTML = picks.length
     ? picks.map(r=>sitemHtml(r,false)).join('')
-    : '<div class="empty">普通待选是空的。去「1. 挑餐厅」勾选几家想去的店吧。</div>';
+    : '<div class="empty">普通待选是空的，去「1. 挑餐厅」勾选几家想去的店吧。</div>';
 }
 
 // === Scheduling Engine ===
@@ -592,7 +628,7 @@ function slotTargetZone(day, slotKey){
 function hashJitter(str, seed){
   let h = 2166136261 ^ (seed * 16777619);
   for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return ((h >>> 0) % 1000) / 1000; // 0..0.999
+  return ((h >>> 0) % 1000) / 1000;
 }
 
 function generateSchedule(reroll=false){
@@ -601,7 +637,16 @@ function generateSchedule(reroll=false){
   const newSched = {};
   const used = new Set();
 
-  // 1) 保留已锁定的有效槽位
+  // 如果用户给 12/21 上午或 12/24 下午填了地点/片区，自动把那半天的餐段也打开
+  for(const day of S.days){
+    if(day.id==='d1' && (day.amZone!=='any' || (day.amText||'').trim())){
+      day.enabled.lunch = true;
+    }
+    if(day.id==='d4' && (day.pmZone!=='any' || (day.pmText||'').trim())){
+      day.enabled.afternoon = true;
+    }
+  }
+
   for(const day of S.days){
     for(const sk of SLOT_KEYS){
       const key = `${day.id}:${sk}`;
@@ -612,7 +657,6 @@ function generateSchedule(reroll=false){
     }
   }
 
-  // 列出所有可填的未锁定槽位
   const openSlots = [];
   for(const day of S.days){
     for(const sk of SLOT_KEYS){
@@ -648,47 +692,34 @@ function generateSchedule(reroll=false){
   function scorePair(r, slot){
     let sc = 0;
     const d = zoneDist(r.zone, slot.zone);
-    sc -= d * 12; // 同区 0，顺路 -12，跨江 -48，远 -84
-    // 咖啡早场优待早开店 / 避开下午排队的 vetiver
+    sc -= d * 12;
     if(slot.sk==='morning'){
       if((r.hours||'').includes('08:')) sc += 14;
       if(r.id==='orig_vetiver' || r.id==='orig_woodyzip') sc += 10;
     }
-    if(slot.sk==='afternoon' && r.id==='orig_vetiver') sc -= 8; // 下午排队多
-    if(slot.sk==='afternoon' && r.id==='orig_camel_dosan') sc -= 3; // 17:30 关门
-    // 同日饮食均衡：尽量不一天两顿重烤肉，不重复同类
+    if(slot.sk==='afternoon' && r.id==='orig_vetiver') sc -= 8;
+    if(slot.sk==='afternoon' && r.id==='orig_camel_dosan') sc -= 3;
     if(r.heavy && dayHasHeavy(slot.day.id)) sc -= 18;
     if(dayCats(slot.day.id).has(r.cat)) sc -= 10;
-    // 午市偏面/汤饭/早午餐，晚市偏韩牛/烧鸟/烤肉
     if(slot.sk==='lunch' && ['面','汤饭','早午餐','韩式'].includes(r.cat)) sc += 7;
     if(slot.sk==='dinner' && ['韩牛','烧鸟','烤猪肉','韩式'].includes(r.cat)) sc += 7;
-    // 评价加成
     if(r.verdict==='go') sc += 5;
-    // 重排扰动（保留距离优先级的前提下让同档好店轮换）
     sc += hashJitter(r.id + '@' + slot.key, seed) * (reroll ? 16 : 6);
     return sc;
   }
 
-  // 2) 先排「★ 必去」：可选槽位最少的先排（如只开晚餐的 탉 TAK）
+  // 1) 必去优先
   const unplacedMust = [];
-  mustPool.sort((a,b)=>{
-    const ca = openSlots.filter(s=>isAllowed(a, s.day, s.sk)).length;
-    const cb = openSlots.filter(s=>isAllowed(b, s.day, s.sk)).length;
-    return ca - cb;
-  });
+  mustPool.sort((a,b)=> openSlots.filter(s=>isAllowed(a,s.day,s.sk)).length - openSlots.filter(s=>isAllowed(b,s.day,s.sk)).length);
   for(const r of mustPool){
     const cands = openSlots.filter(s=>!newSched[s.key] && isAllowed(r, s.day, s.sk));
-    if(!cands.length){
-      unplacedMust.push(r);
-      continue;
-    }
+    if(!cands.length){ unplacedMust.push(r); continue; }
     cands.sort((a,b)=>scorePair(r,b) - scorePair(r,a));
-    const best = cands[0];
-    newSched[best.key] = r.id;
+    newSched[cands[0].key] = r.id;
     used.add(r.id);
   }
 
-  // 3) 全局贪心匹配「✓ 待选」池：让每家待选店落到自己最顺路的槽位（而非按槽位死顺序把圣水店强塞进江南）
+  // 2) 待选全局最优顺路配对
   while(true){
     let bestPair = null;
     for(const slot of openSlots){
@@ -700,7 +731,6 @@ function generateSchedule(reroll=false){
       }
     }
     if(!bestPair) break;
-    // 如果待选店离这个空位太远（跨江以上）且开启了自动补全，优先留给更顺路的同区补位，除非它是待选里唯一的合理选择
     const d = zoneDist(bestPair.r.zone, bestPair.slot.zone);
     if(S.autoFill && d >= 4){
       const hasNearAuto = autoPool.some(x=>!used.has(x.id) && isAllowed(x, bestPair.slot.day, bestPair.slot.sk) && zoneDist(x.zone, bestPair.slot.zone) <= 1);
@@ -710,25 +740,24 @@ function generateSchedule(reroll=false){
     used.add(bestPair.r.id);
   }
 
-  // 4) 若开启「自动补位」，剩余空位按同区优先补齐
+  // 3) 空位自动补齐
   if(S.autoFill){
     for(const slot of openSlots){
       if(newSched[slot.key]) continue;
-      // 剩余未用待选（即便稍远）与高口碑补位一起按得分竞争，但待选有 +10 加分
       const cands = [...pickPool, ...autoPool].filter(r=>!used.has(r.id) && isAllowed(r, slot.day, slot.sk));
       if(!cands.length) continue;
       cands.sort((a,b)=>(scorePair(b,slot)+(S.picks[b.id]?10:0)) - (scorePair(a,slot)+(S.picks[a.id]?10:0)));
-      const chosen = cands[0];
-      newSched[slot.key] = chosen.id;
-      used.add(chosen.id);
+      newSched[slot.key] = cands[0].id;
+      used.add(cands[0].id);
     }
   }
 
   S.schedule = newSched;
-  S.dirty = false;
+  S.editingItin = false;
   save();
   renderPlanner(unplacedMust);
-  toast(reroll ? '已换一版方案（已锁定餐段保留）' : '已按你的日程排好餐厅');
+  toast(reroll ? '已换一版方案（已锁定的保留）' : '已生成 4 天吃喝日程');
+  window.scrollTo({top:0, behavior:'smooth'});
 }
 
 function swapSingleSlot(dayId, sk){
@@ -738,21 +767,17 @@ function swapSingleSlot(dayId, sk){
   const curId = S.schedule[key];
   const usedElsewhere = new Set(Object.entries(S.schedule).filter(([k])=>k!==key).map(([,v])=>v));
   const tz = slotTargetZone(day, sk);
-
-  // 候选池顺序：未用的必去/待选 -> 未用的全部合规店 -> 已用但合规的待选
   const all = allRests().filter(r=>isAllowed(r, day, sk) && r.id!==curId);
   const tier1 = all.filter(r=>S.picks[r.id] && !usedElsewhere.has(r.id));
   const tier2 = all.filter(r=>!S.picks[r.id] && r.verdict!=='no' && !usedElsewhere.has(r.id));
   const pool = tier1.length ? tier1 : (tier2.length ? tier2 : all);
   if(!pool.length){ toast('这个时段没有其他合适的店了'); return; }
   pool.sort((a,b)=> zoneDist(a.zone, tz) - zoneDist(b.zone, tz));
-  // 取前 5 里轮换
   const top = pool.slice(0, Math.min(5, pool.length));
   const pick = top[Math.floor(Math.random()*top.length)];
   S.schedule[key] = pick.id;
-  save();
-  renderPlanner();
-  toast(`已换成：${pick.ko}`);
+  save(); renderPlanner();
+  toast(`已换成：${pick.cn || pick.ko}`);
 }
 
 function detectZoneFromText(txt){
@@ -765,113 +790,183 @@ function detectZoneFromText(txt){
   return null;
 }
 
-// === Rendering Planner ===
-function renderPlanner(unplacedMust=[]){
+// === TAB 3: Clean 2-Step Planner Rendering ===
+let openPickerKey = null;
+
+function renderSetupForm(){
   document.getElementById('chkAutoFill').checked = !!S.autoFill;
-  document.getElementById('dirtyBar').classList.toggle('show', !!S.dirty);
+  const hasPlan = Object.keys(S.schedule).length > 0;
+  document.getElementById('btnCancelEdit').style.display = hasPlan ? 'inline-flex' : 'none';
+  document.getElementById('btnGenerate').textContent = hasPlan ? '✨ 按修改后的行程重新生成' : '✨ 生成吃喝日程';
+
+  const zoneOpts = cur => ZONES.map(z=>`<option value="${z.id}" ${cur===z.id?'selected':''}>${z.label}</option>`).join('');
+
+  document.getElementById('setupRows').innerHTML = S.days.map(day=>{
+    const amMuted = day.id==='d1' && day.amZone==='any' && !(day.amText||'').trim();
+    const pmMuted = day.id==='d4' && day.pmZone==='any' && !(day.pmText||'').trim();
+    return `<div class="setup-row">
+      <div class="sr-date">
+        <b>${day.label} ${WEEK_CN[day.weekday]}</b>
+        <span>${day.note||''}</span>
+      </div>
+      <div class="sr-half ${amMuted?'muted':''}">
+        <label>上午去哪</label>
+        <div class="sr-inputs">
+          <select class="zsel" data-day="${day.id}" data-zsel="am">${zoneOpts(day.amZone)}</select>
+          <input class="field" data-day="${day.id}" data-text="am" value="${(day.amText||'').replace(/"/g,'&quot;')}" placeholder="${day.amHint||'具体地点（选填）'}">
+        </div>
+      </div>
+      <div class="sr-half ${pmMuted?'muted':''}">
+        <label>下午 / 晚上去哪</label>
+        <div class="sr-inputs">
+          <select class="zsel" data-day="${day.id}" data-zsel="pm">${zoneOpts(day.pmZone)}</select>
+          <input class="field" data-day="${day.id}" data-text="pm" value="${(day.pmText||'').replace(/"/g,'&quot;')}" placeholder="${day.pmHint||'具体地点（选填）'}">
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function halfLabel(zone, text, emptyFallback){
+  const t = (text||'').trim();
+  const z = zone && zone!=='any' ? ZONE_MAP[zone] : '';
+  if(t && z){
+    const head = z.split('·')[0].trim();
+    if(t.includes(head)) return t;
+    return `${z} · ${t}`;
+  }
+  if(t) return t;
+  if(z) return z;
+  return emptyFallback;
+}
+
+function renderPlanner(unplacedMust=[]){
+  const hasPlan = Object.keys(S.schedule).length > 0;
+  const showForm = S.editingItin || !hasPlan;
+
+  document.getElementById('setupCard').style.display = showForm ? 'block' : 'none';
+  document.getElementById('resultArea').style.display = showForm ? 'none' : 'block';
+
+  if(showForm){
+    renderSetupForm();
+    return;
+  }
+
+  // Collapsed 4-day itinerary summary
+  document.getElementById('summaryDays').innerHTML = S.days.map(d=>`
+    <div class="sday">
+      <strong>${d.label} ${WEEK_CN[d.weekday]}</strong>
+      <span>上午：${halfLabel(d.amZone, d.amText, d.id==='d1'?'未到首尔':'随缘')}</span>
+      <span>下午：${halfLabel(d.pmZone, d.pmText, d.id==='d4'?'退房回程':'随缘')}</span>
+    </div>
+  `).join('');
+
+  const lockCnt = Object.keys(S.locks).length;
+  const unlockBtn = document.getElementById('btnUnlockAll');
+  unlockBtn.style.display = lockCnt ? 'inline-flex' : 'none';
+  unlockBtn.textContent = `🔓 解锁全部 (${lockCnt})`;
 
   const up = document.getElementById('unplacedBox');
   if(unplacedMust.length){
     up.innerHTML = `<b>有 ${unplacedMust.length} 家「★ 必去」没塞进去：</b>` +
-      unplacedMust.map(r=>`${r.ko}（仅适合 ${(r.slots||[]).map(k=>SLOT_META[k].label.split(' ')[1]).join('/')}，或当天对应餐段已满/休店）`).join('；') +
-      '。你可以多开一个餐段、解锁部分晚餐，或把其中一家先降为普通待选。';
+      unplacedMust.map(r=>`${r.cn||r.ko}（仅适合 ${(r.slots||[]).map(k=>SLOT_META[k].short).join('/')}，或对应餐段已满/休店）`).join('；') +
+      '。你可以打开对应餐段或解锁部分晚餐后再点「换一版方案」。';
     up.classList.add('show');
   }else{
     up.classList.remove('show');
   }
 
-  const hasPlan = Object.keys(S.schedule).length > 0;
-  document.getElementById('btnGenerate').textContent = hasPlan ? '✨ 按当前日程重新生成' : '✨ 按日程自动排餐厅';
-
   const all = allRests().filter(r=>!r.closedForever);
-  document.getElementById('daysWrap').innerHTML = S.days.map((day, idx)=>{
+  document.getElementById('daysResult').innerHTML = S.days.map(day=>{
     const toggles = SLOT_KEYS.map(sk=>
-      `<button class="slot-pill ${day.enabled[sk]?'on':''}" data-day="${day.id}" data-toggle-slot="${sk}">${SLOT_META[sk].label.split(' ')[1]}</button>`
+      `<button class="slot-pill ${day.enabled[sk]?'on':''}" data-day="${day.id}" data-toggle-slot="${sk}">${SLOT_META[sk].short}</button>`
     ).join('');
 
-    const zBtns = (half, curZone) => ZONES.map(z=>
-      `<button class="zchip ${curZone===z.id?'on':''}" data-day="${day.id}" data-half="${half}" data-zone="${z.id}">${z.label}</button>`
-    ).join('');
+    const sub = [];
+    if(day.amZone!=='any' || day.amText) sub.push('上午 ' + halfLabel(day.amZone, day.amText, ''));
+    if(day.pmZone!=='any' || day.pmText) sub.push('下午 ' + halfLabel(day.pmZone, day.pmText, ''));
 
-    const mealCards = SLOT_KEYS.filter(sk=>day.enabled[sk]).map(sk=>{
+    const rowsHtml = SLOT_KEYS.filter(sk=>day.enabled[sk]).map(sk=>{
       const key = `${day.id}:${sk}`;
       const rid = S.schedule[key];
       const r = rid && restById(rid);
       const locked = !!S.locks[key];
       const tz = slotTargetZone(day, sk);
+
       const options = all.filter(x=>isAllowed(x, day, sk)).sort((a,b)=>{
         const pa = S.picks[a.id]==='must'?0:(S.picks[a.id]==='pick'?1:2);
         const pb = S.picks[b.id]==='must'?0:(S.picks[b.id]==='pick'?1:2);
         if(pa!==pb) return pa-pb;
         return zoneDist(a.zone, tz) - zoneDist(b.zone, tz);
       });
-      const selOpts = `<option value="">— 手动选一家 —</option>` + options.map(x=>{
+      const selOpts = `<option value="">— 选择替换的餐厅 —</option>` + options.map(x=>{
         const tag = S.picks[x.id]==='must'?'★ ':(S.picks[x.id]==='pick'?'✓ ':'');
-        return `<option value="${x.id}" ${x.id===rid?'selected':''}>${tag}${x.ko}（${ZONE_MAP[x.zone]||x.area} · ${x.cat}）</option>`;
+        return `<option value="${x.id}" ${x.id===rid?'selected':''}>${tag}${x.cn||x.ko}（${ZONE_MAP[x.zone]||x.area} · ${x.cat}）</option>`;
       }).join('');
 
+      const pickerOpen = openPickerKey === key;
+
       if(!r){
-        return `<div class="meal">
-          <div class="meal-top"><span class="meal-label">${SLOT_META[sk].label}</span></div>
-          <div class="meal-empty">${hasPlan?'暂无匹配（勾选更多店或开启自动补位）':'填好上下午地点后点上方「自动排餐厅」'}</div>
-          <select class="meal-sel" data-day="${day.id}" data-slot="${sk}">${selOpts}</select>
+        return `<div class="mrow">
+          <div class="mrow-slot">${SLOT_META[sk].label}</div>
+          <div class="mrow-main">
+            <div class="mrow-empty">这一顿空着，可以点右边自己挑一家</div>
+            <div class="picker-pop ${pickerOpen?'show':''}">
+              <select class="meal-sel" data-day="${day.id}" data-slot="${sk}">${selOpts}</select>
+            </div>
+          </div>
+          <div class="mrow-ops">
+            <button class="mbtn" data-open-pick="${key}">自己挑一家</button>
+          </div>
         </div>`;
       }
+
       const st = S.picks[r.id];
-      const tagHtml = st==='must' ? '<span class="meal-tag must">★ 必去</span>'
-                    : st==='pick' ? '<span class="meal-tag pick">✓ 待选</span>'
-                    : '<span class="meal-tag auto">✨ 推荐补位</span>';
+      const tagHtml = st==='must' ? '<span class="mtag must">★ 必去</span>'
+                    : st==='pick' ? '<span class="mtag pick">待选</span>'
+                    : '<span class="mtag auto">推荐补位</span>';
       const px = proxBadge(r.zone, tz);
-      return `<div class="meal ${locked?'locked':''} ${st==='must'?'must-slot':''}">
-        <div class="meal-top"><span class="meal-label">${SLOT_META[sk].label}</span>${tagHtml}</div>
-        <div><div class="meal-name">${r.ko}</div>${r.cn?`<div class="meal-cn">${r.cn}</div>`:''}</div>
-        <span class="meal-prox ${px.cls}">📍 ${px.txt}</span>
-        <div class="meal-info">
-          ${r.cat}${r.price?` · ${r.price}`:''}<br>
-          ${r.hours?`时间：${r.hours}<br>`:''}
-          ${r.dish?`招牌：${r.dish}`:''}
+
+      return `<div class="mrow ${locked?'locked':''}">
+        <div class="mrow-slot">${SLOT_META[sk].label}</div>
+        <div class="mrow-main">
+          <div class="mrow-head">
+            <span class="mrow-cn">${r.cn || r.ko}</span>
+            ${r.ko && r.ko!==r.cn ? `<span class="mrow-ko">${r.ko}</span>`:''}
+            <span class="mtag ${px.cls}">${px.txt}</span>
+            ${tagHtml}
+          </div>
+          <div class="mrow-meta">
+            ${r.cat}${r.price?` · ${r.price}`:''}${r.hours?` · ${r.hours}`:''}
+          </div>
+          ${r.book?`<div class="mrow-book">⏰ ${r.book}</div>`:''}
+          <div class="picker-pop ${pickerOpen?'show':''}">
+            <select class="meal-sel" data-day="${day.id}" data-slot="${sk}">${selOpts}</select>
+          </div>
         </div>
-        ${r.book?`<div class="meal-book">⏰ ${r.book}</div>`:''}
-        <div class="meal-ops">
-          <button class="mbtn ${locked?'on':''}" data-lock="${key}">${locked?'🔒 已锁':'🔓 锁定'}</button>
-          <button class="mbtn" data-swap-day="${day.id}" data-swap-slot="${sk}">↻ 换一家</button>
-          ${r.addr?`<button class="mbtn" data-copy="${r.addr.replace(/"/g,'&quot;')}">复制韩文地址</button>`:''}
-          <button class="mbtn" data-clear="${key}">✕</button>
+        <div class="mrow-ops">
+          <button class="mbtn ${locked?'on':''}" data-lock="${key}">${locked?'🔒 已锁':'锁定'}</button>
+          <button class="mbtn" data-swap-day="${day.id}" data-swap-slot="${sk}">换一家</button>
+          <button class="mbtn" data-open-pick="${key}">${pickerOpen?'收起':'自选'}</button>
+          ${r.addr?`<button class="mbtn" data-copy="${r.addr.replace(/"/g,'&quot;')}">复制地址</button>`:''}
         </div>
-        <select class="meal-sel" data-day="${day.id}" data-slot="${sk}">${selOpts}</select>
       </div>`;
     }).join('');
 
-    return `<div class="day-card" data-day-card="${day.id}">
-      <div class="day-head">
-        <div class="day-title">
+    return `<div class="day-res">
+      <div class="day-res-head">
+        <div class="day-res-title">
           <b>${day.label} ${WEEK_CN[day.weekday]}</b>
-          <span>${day.note||''}</span>
+          <span>${sub.join(' ｜ ') || day.note}</span>
         </div>
-        <div class="day-slots-toggle">
-          <span style="font-size:12px;color:var(--ink2);align-self:center;margin-right:4px">排哪些顿：</span>
-          ${toggles}
-          ${S.days.length>1?`<button class="slot-pill" data-del-day="${day.id}" title="删掉这天">删</button>`:''}
-        </div>
+        <div class="slot-toggles">${toggles}</div>
       </div>
-      <div class="itin-grid">
-        <div class="itin-box">
-          <label>上午去哪（决定早咖啡 &amp; 午餐片区）</label>
-          <div class="zchips">${zBtns('am', day.amZone)}</div>
-          <input class="field" data-day="${day.id}" data-text="am" value="${(day.amText||'').replace(/"/g,'&quot;')}" placeholder="输入具体地点或安排（如：医美医院 / 圣水逛街）">
-        </div>
-        <div class="itin-box">
-          <label>下午 / 晚上去哪（决定下午茶 &amp; 晚餐片区）</label>
-          <div class="zchips">${zBtns('pm', day.pmZone)}</div>
-          <input class="field" data-day="${day.id}" data-text="pm" value="${(day.pmText||'').replace(/"/g,'&quot;')}" placeholder="输入具体地点或安排（如：岛山公园 / 汉南洞）">
-        </div>
-      </div>
-      <div class="meals-grid">${mealCards || '<div class="empty">今天没开启任何餐段，点右上角打开想排的顿数</div>'}</div>
+      <div class="timeline">${rowsHtml || '<div class="empty">今天没有开启餐段，点右上角打开要排的顿数</div>'}</div>
     </div>`;
   }).join('');
 }
 
-// === Global Counters & Tabs ===
+// === Counters & Tabs ===
 let curTab = 'browse';
 function syncCounters(){
   const vals = Object.values(S.picks);
@@ -898,13 +993,10 @@ function switchTab(tab){
   document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on', b.dataset.tab===tab));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on', v.id==='view-'+tab));
   syncCounters();
-  if(tab==='planner' && !Object.keys(S.schedule).length && Object.keys(S.picks).length){
-    generateSchedule(false);
-  }
+  if(tab==='planner') renderPlanner();
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
-// === Chips helper ===
 function buildChips(elId, list, cb){
   const host = document.getElementById(elId);
   host.innerHTML = list.map((c,i)=>`<button class="chip${i===0?' on':''}" data-i="${i}">${c.label}</button>`).join('');
@@ -926,17 +1018,6 @@ document.addEventListener('click', ev=>{
   const actBtn = ev.target.closest('[data-act]');
   if(actBtn){ togglePick(actBtn.dataset.id, actBtn.dataset.act); return; }
 
-  const zBtn = ev.target.closest('[data-zone]');
-  if(zBtn){
-    const d = S.days.find(x=>x.id===zBtn.dataset.day);
-    if(d){
-      d[zBtn.dataset.half+'Zone'] = zBtn.dataset.zone;
-      if(Object.keys(S.schedule).length) S.dirty = true;
-      save(); renderPlanner();
-    }
-    return;
-  }
-
   const tsBtn = ev.target.closest('[data-toggle-slot]');
   if(tsBtn){
     const d = S.days.find(x=>x.id===tsBtn.dataset.day);
@@ -944,7 +1025,10 @@ document.addEventListener('click', ev=>{
       const sk = tsBtn.dataset.toggleSlot;
       d.enabled[sk] = !d.enabled[sk];
       if(!d.enabled[sk]){ delete S.schedule[`${d.id}:${sk}`]; delete S.locks[`${d.id}:${sk}`]; }
-      if(Object.keys(S.schedule).length) S.dirty = true;
+      else if(Object.keys(S.schedule).length){
+        // 立即给新打开的餐段补一家顺路的店
+        save(); swapSingleSlot(d.id, sk); return;
+      }
       save(); renderPlanner();
     }
     return;
@@ -961,24 +1045,17 @@ document.addEventListener('click', ev=>{
   const swBtn = ev.target.closest('[data-swap-day]');
   if(swBtn){ swapSingleSlot(swBtn.dataset.swapDay, swBtn.dataset.swapSlot); return; }
 
-  const clBtn = ev.target.closest('[data-clear]');
-  if(clBtn){
-    const k = clBtn.dataset.clear;
-    delete S.schedule[k]; delete S.locks[k];
-    save(); renderPlanner();
+  const pkBtn = ev.target.closest('[data-open-pick]');
+  if(pkBtn){
+    const k = pkBtn.dataset.openPick;
+    openPickerKey = (openPickerKey === k) ? null : k;
+    renderPlanner();
     return;
   }
 
   const cpBtn = ev.target.closest('[data-copy]');
   if(cpBtn){
-    navigator.clipboard && navigator.clipboard.writeText(cpBtn.dataset.copy).then(()=>toast('韩文地址已复制'));
-    return;
-  }
-
-  const delDay = ev.target.closest('[data-del-day]');
-  if(delDay && S.days.length>1){
-    S.days = S.days.filter(d=>d.id!==delDay.dataset.delDay);
-    S.dirty = true; save(); renderPlanner();
+    navigator.clipboard && navigator.clipboard.writeText(cpBtn.dataset.copy).then(()=>toast('韩文地址已复制，可直接粘进 Naver 地图'));
     return;
   }
 });
@@ -993,36 +1070,45 @@ document.addEventListener('input', ev=>{
   const det = detectZoneFromText(inp.value);
   if(det && d[half+'Zone'] !== det){
     d[half+'Zone'] = det;
-    // 更新对应胶囊激活态而不重绘整个输入框（避免失焦）
-    const box = inp.closest('.itin-box');
-    box.querySelectorAll('.zchip').forEach(b=>b.classList.toggle('on', b.dataset.zone===det));
-    if(Object.keys(S.schedule).length){
-      S.dirty = true;
-      document.getElementById('dirtyBar').classList.add('show');
-    }
+    const sel = inp.closest('.sr-inputs').querySelector('select');
+    if(sel) sel.value = det;
   }
+  const halfBox = inp.closest('.sr-half');
+  if(halfBox) halfBox.classList.remove('muted');
   save();
 });
 
 document.addEventListener('change', ev=>{
-  const sel = ev.target.closest('select.meal-sel');
-  if(sel){
-    const k = `${sel.dataset.day}:${sel.dataset.slot}`;
-    if(sel.value){ S.schedule[k] = sel.value; S.locks[k] = true; }
+  const zsel = ev.target.closest('select[data-zsel]');
+  if(zsel){
+    const d = S.days.find(x=>x.id===zsel.dataset.day);
+    if(d){
+      d[zsel.dataset.zsel+'Zone'] = zsel.value;
+      const halfBox = zsel.closest('.sr-half');
+      if(halfBox && zsel.value!=='any') halfBox.classList.remove('muted');
+      save();
+    }
+    return;
+  }
+  const msel = ev.target.closest('select.meal-sel');
+  if(msel){
+    const k = `${msel.dataset.day}:${msel.dataset.slot}`;
+    if(msel.value){ S.schedule[k] = msel.value; S.locks[k] = true; }
     else { delete S.schedule[k]; delete S.locks[k]; }
+    openPickerKey = null;
     save(); renderPlanner();
     return;
   }
   if(ev.target.id==='chkAutoFill'){
     S.autoFill = ev.target.checked;
-    if(Object.keys(S.schedule).length) S.dirty = true;
-    save(); renderPlanner();
+    save();
   }
 });
 
 document.getElementById('btnGenerate').onclick = ()=>generateSchedule(false);
 document.getElementById('btnReroll').onclick = ()=>generateSchedule(true);
-document.getElementById('btnApplyDirty').onclick = ()=>generateSchedule(false);
+document.getElementById('btnEditItin').onclick = ()=>{ S.editingItin = true; save(); renderPlanner(); window.scrollTo({top:0,behavior:'smooth'}); };
+document.getElementById('btnCancelEdit').onclick = ()=>{ S.editingItin = false; save(); renderPlanner(); };
 document.getElementById('btnUnlockAll').onclick = ()=>{ S.locks={}; save(); renderPlanner(); toast('已解锁全部餐段'); };
 document.getElementById('btnGoPlan1').onclick = ()=>switchTab('planner');
 document.getElementById('btnGoPlan2').onclick = ()=>switchTab('planner');
@@ -1034,13 +1120,12 @@ document.getElementById('btnQuickPreset').onclick = ()=>{
   });
   S.picks['orig_samwon'] = 'must';
   S.picks['orig_tak'] = 'must';
-  S.dirty = true;
   save(); syncAll();
   toast('已勾上 8 家推荐店（含 2 家必去）');
 };
 
 document.getElementById('btnClearAll').onclick = ()=>{
-  S.picks = {}; S.schedule = {}; S.locks = {}; S.dirty = false;
+  S.picks = {}; S.schedule = {}; S.locks = {}; S.editingItin = true;
   save(); syncAll();
   toast('已清空待选清单');
 };
@@ -1051,7 +1136,7 @@ document.getElementById('customForm').addEventListener('submit', ev=>{
   if(!name) return;
   const id = 'custom_' + Date.now();
   const item = {
-    id, ko:name, cn:'自添店',
+    id, cn:name, ko:'',
     cat: document.getElementById('cfCat').value,
     area: ZONE_MAP[document.getElementById('cfZone').value],
     zone: document.getElementById('cfZone').value,
@@ -1063,47 +1148,28 @@ document.getElementById('customForm').addEventListener('submit', ev=>{
   S.custom = S.custom || [];
   S.custom.push(item);
   S.picks[id] = 'must';
-  S.dirty = true;
   save();
   document.getElementById('cfName').value = '';
   syncAll();
   toast(`已添加并标为 ★ 必去：${name}`);
 });
 
-document.getElementById('btnAddDay').onclick = ()=>{
-  const last = S.days[S.days.length-1];
-  const nextWd = last ? (last.weekday + 1) % 7 : 1;
-  const n = S.days.length + 1;
-  S.days.push({
-    id:'d'+Date.now(), date:'', label:`Day ${n}`, weekday:nextWd, note:'新增一天',
-    amZone:'apgujeong', amText:'', pmZone:'apgujeong', pmText:'',
-    enabled:{morning:true, lunch:true, afternoon:true, dinner:true}
-  });
-  S.dirty = true; save(); renderPlanner();
-};
-
-document.getElementById('btnResetDays').onclick = ()=>{
-  S.days = defaultDays(); S.schedule = {}; S.locks = {}; S.dirty = false;
-  save(); renderPlanner();
-  toast('已恢复默认 4 天日程');
-};
-
 document.getElementById('btnCopyPlan').onclick = ()=>{
-  const lines = ['【首尔吃喝排程 12/21–12/24】'];
+  const lines = ['【首尔吃喝日程 12/21–12/24】'];
   for(const d of S.days){
-    lines.push(`\n${d.label} ${WEEK_CN[d.weekday]}（上午：${ZONE_MAP[d.amZone]}${d.amText?'·'+d.amText:''}｜下午：${ZONE_MAP[d.pmZone]}${d.pmText?'·'+d.pmText:''}）`);
+    lines.push(`\n${d.label} ${WEEK_CN[d.weekday]}（上午：${halfLabel(d.amZone,d.amText,'无')}｜下午：${halfLabel(d.pmZone,d.pmText,'无')}）`);
     for(const sk of SLOT_KEYS){
       if(!d.enabled[sk]) continue;
       const r = S.schedule[`${d.id}:${sk}`] && restById(S.schedule[`${d.id}:${sk}`]);
       if(r){
         const mk = S.picks[r.id]==='must'?'★':'';
-        lines.push(`  ${SLOT_META[sk].label}：${mk}${r.ko}${r.cn?' '+r.cn:''}（${r.addr||r.area}${r.book?'｜'+r.book:''}）`);
+        lines.push(`  ${SLOT_META[sk].label}：${mk}${r.cn||r.ko}${r.ko&&r.ko!==r.cn?'（'+r.ko+'）':''}｜${r.addr||r.area}${r.book?'｜'+r.book:''}`);
       }
     }
   }
   const txt = lines.join('\n');
   if(navigator.clipboard){
-    navigator.clipboard.writeText(txt).then(()=>toast('已复制整份排程，可直接粘给朋友'));
+    navigator.clipboard.writeText(txt).then(()=>toast('已复制整份日程，可直接发微信给朋友'));
   }else{
     prompt('复制下方文字：', txt);
   }
@@ -1139,6 +1205,7 @@ buildChips('chips2', [
 syncAll();
 if(location.hash==='#shortlist') switchTab('shortlist');
 else if(location.hash==='#planner') switchTab('planner');
+else if(location.hash==='#planner-demo'){ switchTab('planner'); generateSchedule(false); }
 </script>
 </body>
 </html>
